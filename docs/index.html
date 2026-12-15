@@ -93,7 +93,7 @@
       pointer-events: none;
       overflow: hidden;
       filter: blur(74px);
-      opacity: 0.62;
+      opacity: 0.64;
     }
 
     .aurora-blob {
@@ -106,14 +106,14 @@
     .aurora-1 {
       width: 68vw; height: 42vh;
       left: -8vw; top: -6vh;
-      background: radial-gradient(ellipse at center, rgba(118, 144, 218, 0.52), transparent 68%);
+      background: radial-gradient(ellipse at center, rgba(118, 144, 218, 0.54), transparent 68%);
       animation: auroraDrift1 18s ease-in-out infinite alternate;
     }
 
     .aurora-2 {
       width: 58vw; height: 38vh;
       right: -10vw; top: 4vh;
-      background: radial-gradient(ellipse at center, rgba(122, 198, 186, 0.36), transparent 68%);
+      background: radial-gradient(ellipse at center, rgba(122, 198, 186, 0.38), transparent 68%);
       animation: auroraDrift2 22s ease-in-out infinite alternate;
     }
 
@@ -146,6 +146,16 @@
       opacity: 0.13;
       mask-image: linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.28) 54%, rgba(0,0,0,0) 100%);
       -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.28) 54%, rgba(0,0,0,0) 100%);
+    }
+
+    /* Tactile matte frosted micro-grain texture */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     #snow-canvas {
@@ -205,7 +215,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .nav-links a {
@@ -287,7 +297,7 @@
 
     /* Hero */
     .hero {
-      padding: 58px 0 36px;
+      padding: 50px 0 36px;
       text-align: center;
     }
 
@@ -296,17 +306,17 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-icon-wrap::before {
       content: "";
       position: absolute;
-      width: 176px;
-      height: 176px;
+      width: 184px;
+      height: 184px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(154, 178, 240, 0.44) 0%, rgba(227, 203, 163, 0.16) 52%, transparent 72%);
-      filter: blur(20px);
+      background: radial-gradient(circle, rgba(154, 178, 240, 0.46) 0%, rgba(227, 203, 163, 0.18) 52%, transparent 72%);
+      filter: blur(22px);
       z-index: -1;
     }
 
@@ -380,6 +390,8 @@
     }
 
     .btn-primary {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -395,10 +407,27 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.34) 50%, transparent 80%);
+      animation: ctaShimmer 5.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ctaShimmer {
+      0%, 72% { left: -130%; }
+      100% { left: 165%; }
+    }
+
     .btn-primary:hover {
       transform: translateY(-2px);
       filter: brightness(1.07);
-      box-shadow: 0 20px 48px rgba(105, 128, 198, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow: 0 20px 48px rgba(105, 128, 198, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.56);
     }
 
     .btn-secondary {
@@ -430,7 +459,7 @@
       gap: 8px 16px;
       color: var(--text-muted);
       font-size: 13.5px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     /* ============================================================
@@ -448,11 +477,11 @@
       gap: 6px;
       padding: 5px;
       border-radius: var(--radius-pill);
-      background: rgba(18, 25, 44, 0.68);
+      background: rgba(18, 25, 44, 0.72);
       border: 1px solid rgba(226, 236, 255, 0.18);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 10px 30px rgba(4, 7, 18, 0.35);
     }
 
@@ -476,8 +505,8 @@
 
     .stage-tab.active {
       color: #fff;
-      background: linear-gradient(135deg, rgba(136, 157, 212, 0.42), rgba(227, 203, 163, 0.26));
-      box-shadow: 0 4px 16px rgba(100, 126, 198, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+      background: linear-gradient(135deg, rgba(136, 157, 212, 0.44), rgba(227, 203, 163, 0.28));
+      box-shadow: 0 4px 16px rgba(100, 126, 198, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
     .macbook-shell {
@@ -487,8 +516,8 @@
       background: linear-gradient(155deg, rgba(255, 255, 255, 0.18), rgba(110, 128, 175, 0.08) 45%, rgba(227, 203, 163, 0.14));
       border: 1px solid rgba(235, 243, 255, 0.26);
       box-shadow:
-        0 40px 100px rgba(2, 5, 16, 0.72),
-        0 0 80px rgba(124, 148, 218, 0.14),
+        0 40px 100px rgba(2, 5, 16, 0.74),
+        0 0 88px rgba(124, 148, 218, 0.16),
         inset 0 1px 0 rgba(255, 255, 255, 0.34);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
@@ -535,7 +564,7 @@
       display: block;
       width: 100%;
       height: 100%;
-      cursor: crosshair;
+      cursor: pointer;
     }
 
     .dmg-view {
@@ -544,8 +573,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(120, 142, 206, 0.25), rgba(10, 14, 26, 0.96) 72%);
+      background: radial-gradient(circle at 50% 45%, rgba(120, 142, 206, 0.25), rgba(10, 14, 26, 0.96) 72%);
       padding: 20px;
       opacity: 0;
       pointer-events: none;
@@ -553,10 +581,7 @@
       z-index: 10;
     }
 
-    .dmg-view.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .dmg-view.visible { opacity: 1; pointer-events: auto; }
 
     .dmg-view img {
       max-width: 94%;
@@ -596,7 +621,36 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .style-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 28, 50, 0.64);
+      border: 1px solid rgba(214, 228, 255, 0.18);
+      backdrop-filter: blur(14px);
+    }
+
+    .style-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .style-btn:hover { color: #fff; }
+    .style-btn.active {
+      color: #fff;
+      background: rgba(136, 157, 212, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
 
     .ctrl-chip {
@@ -634,8 +688,43 @@
       border-color: rgba(227, 203, 163, 0.38);
     }
 
-    .ctrl-chip.gold:hover {
-      background: rgba(227, 203, 163, 0.28);
+    .ctrl-chip.gold:hover { background: rgba(227, 203, 163, 0.28); }
+
+    .ctrl-chip.aurora-on {
+      color: #d6faf2;
+      background: rgba(130, 196, 184, 0.24);
+      border-color: rgba(130, 196, 184, 0.52);
+    }
+
+    /* Animated 3-bar mini equalizer for live Web Audio DSP */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2.5px;
+      height: 4px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: height 0.2s ease;
+    }
+
+    .playing .eq-bars i:nth-child(1) { animation: eq1 0.75s ease-in-out infinite; }
+    .playing .eq-bars i:nth-child(2) { animation: eq2 0.62s ease-in-out infinite; }
+    .playing .eq-bars i:nth-child(3) { animation: eq3 0.84s ease-in-out infinite; }
+
+    @keyframes eq1 { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+    @keyframes eq2 { 0%, 100% { height: 11px; } 50% { height: 4px; } }
+    @keyframes eq3 { 0%, 100% { height: 5px; } 50% { height: 10px; } }
+
+    .stage-hint {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
     /* Metrics Strip */
@@ -643,7 +732,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin: 46px 0 12px;
+      margin: 44px 0 12px;
     }
 
     .metric-card {
@@ -666,19 +755,15 @@
       margin-bottom: 4px;
     }
 
-    .metric-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .metric-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
 
     /* Sections */
-    section { padding: 56px 0; }
+    section { padding: 54px 0; }
 
     .section-head {
       text-align: center;
       max-width: 660px;
-      margin: 0 auto 42px;
+      margin: 0 auto 40px;
     }
 
     .section-kicker {
@@ -740,7 +825,6 @@
     }
 
     .glass-card:hover::before { opacity: 1; }
-
     .glass-card:hover {
       transform: translateY(-4px);
       background: var(--glass-bg-hover);
@@ -758,6 +842,10 @@
       grid-template-columns: 1fr 1.15fr;
       gap: 28px;
       align-items: center;
+    }
+
+    .bento-hero.reverse {
+      grid-template-columns: 1.15fr 1fr;
     }
 
     .bento-media {
@@ -944,6 +1032,63 @@
 
     .note-box strong { color: #f6e4c4; }
 
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: 18px;
+      background: rgba(20, 28, 48, 0.48);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--glass-border-strong);
+      background: rgba(26, 36, 62, 0.58);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 18px 22px;
+      font-size: 15.5px;
+      font-weight: 620;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--champagne);
+      transition: transform 0.22s ease;
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-item p {
+      padding: 0 22px 18px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
     /* Trust CTA Banner */
     .trust-card {
       display: flex;
@@ -971,12 +1116,8 @@
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
 
-    /* Footer */
     footer {
       padding: 36px 0 56px;
       text-align: center;
@@ -987,9 +1128,8 @@
     footer a { color: var(--text-secondary); text-decoration: none; }
     footer a:hover { color: #fff; text-decoration: underline; }
 
-    /* Responsive */
     @media (max-width: 900px) {
-      .bento-hero { grid-template-columns: 1fr; }
+      .bento-hero, .bento-hero.reverse { grid-template-columns: 1fr; }
       .span-7, .span-5, .span-6, .span-4 { grid-column: span 12; }
       .metrics-row { grid-template-columns: repeat(2, 1fr); }
     }
@@ -997,7 +1137,7 @@
     @media (max-width: 760px) {
       .nav-links { display: none; }
       .nav-wrap { padding: 10px 14px 8px; }
-      .hero { padding-top: 30px; }
+      .hero { padding-top: 28px; }
       .nav { padding: 8px 10px 8px 12px; gap: 8px; }
       .pill-btn.snow-ctrl span.label { display: none; }
       .macbook-shell { padding: 8px 8px 10px; border-radius: 20px; }
@@ -1011,7 +1151,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .aurora-blob, .hero-icon, .eyebrow-dot { animation: none; }
+      .aurora-blob, .hero-icon, .eyebrow-dot, .btn-primary::after { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
@@ -1023,6 +1163,7 @@
     <div class="aurora-blob aurora-3"></div>
   </div>
   <div class="sky-wash" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
   <div class="page">
@@ -1037,7 +1178,7 @@
           <a href="#demo" data-i18n="navDemo">Live Demo</a>
           <a href="#features" data-i18n="navFeatures">Features</a>
           <a href="#install" data-i18n="navInstall">Install</a>
-          <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
           <a href="https://github.com/gona321/WinterGlow" target="_blank" rel="noopener">GitHub</a>
         </nav>
 
@@ -1123,11 +1264,23 @@
           <div class="macbook-chin" aria-hidden="true"></div>
 
           <div class="stage-controls" id="stage-controls">
-            <button class="ctrl-chip gold" id="ctrl-santa" type="button" data-i18n="ctrlSanta">✨ Fly Santa Now</button>
+            <div class="style-group" id="santa-style-group" role="group" aria-label="Santa style">
+              <button class="style-btn active" data-santa-style="festive" type="button" data-i18n="stFestive">Festive</button>
+              <button class="style-btn" data-santa-style="moonlit" type="button" data-i18n="stMoonlit">Moonlit</button>
+              <button class="style-btn" data-santa-style="crystal" type="button" data-i18n="stCrystal">Crystal</button>
+            </div>
+            <button class="ctrl-chip gold" id="ctrl-santa" type="button" data-i18n="ctrlSanta">✨ Fly Santa</button>
             <button class="ctrl-chip active" id="ctrl-garlands" type="button" data-i18n="ctrlGarlands">💡 Garlands</button>
-            <button class="ctrl-chip active" id="ctrl-widgets" type="button" data-i18n="ctrlWidgets">🎄 Widget Decor</button>
+            <button class="ctrl-chip active" id="ctrl-widgets" type="button" data-i18n="ctrlWidgets">🎄 Widgets</button>
             <button class="ctrl-chip" id="ctrl-gust" type="button" data-i18n="ctrlGust">💨 Wind Gust</button>
+            <button class="ctrl-chip" id="ctrl-audio" type="button">
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="ctrl-audio-label" data-i18n="ctrlAudioOff">Winter Audio</span>
+            </button>
           </div>
+          <p class="stage-hint" id="stage-hint" data-i18n="stageHint">
+            Interactive 60 FPS preview — click or drag inside the MacBook screen to swirl snowflakes &amp; sparks.
+          </p>
         </div>
 
         <!-- METRICS -->
@@ -1155,7 +1308,7 @@
       <section id="features">
         <div class="section-head reveal">
           <div class="section-kicker" data-i18n="featKicker">Crafted in Swift &amp; Metal</div>
-          <h2 data-i18n="featTitle">Every detail feels alive at 60 FPS</h2>
+          <h2 data-i18n="featTitle">Every detail feels alive at 60&nbsp;FPS</h2>
           <p data-i18n="featSub">
             Built directly on Apple Metal compute &amp; render pipelines for silky motion, zero lag across Spaces, and refined macOS craftsmanship.
           </p>
@@ -1171,7 +1324,7 @@
                 </div>
                 <h3 style="font-size: 23px;" data-i18n="f4Title">60 FPS Lock Screen &amp; Flying Santa</h3>
                 <p style="margin-top: 10px; font-size: 15.5px;" data-i18n="f4Body">
-                  Real-time Metal snowfall, starry constellations, and top garlands on your native Touch ID lock screen — automatically matching your macOS sleep timer. Watch Santa's royal sleigh and 6 Arctic reindeer gallop across the sky with continuous dual-runner silk magic ribbons, velocity-streaked golden hoof sparks, and Rudolph's volumetric beam illuminating falling snow.
+                  Real-time Metal snowfall, starry constellations, and top garlands on your native Touch ID lock screen — automatically matching your macOS sleep timer. Watch Santa's royal sleigh and 6 Arctic reindeer gallop across the sky in 3 artistic styles with continuous dual-runner silk magic ribbons, velocity-streaked golden hoof sparks, and Rudolph's volumetric beam illuminating falling snow.
                 </p>
               </div>
               <div class="bento-media">
@@ -1180,7 +1333,25 @@
             </div>
           </article>
 
-          <!-- Bento 2: 6 Seasons Interactive Card -->
+          <!-- Big Bento 2: Desktop Showcase (Reversed Editorial Rhythm) -->
+          <article class="glass-card span-12 reveal">
+            <div class="bento-hero reverse">
+              <div class="bento-media">
+                <img src="assets/desktop-showcase.png" alt="WinterGlow Desktop with Rounded-Window Garlands, Widget Decor, and Liquid Glass Studio" loading="lazy" />
+              </div>
+              <div>
+                <div class="feature-icon aurora">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="4"/><path d="M7 4c1.5 3 3.5 3 5 0 1.5 3 3.5 3 5 0"/></svg>
+                </div>
+                <h3 style="font-size: 23px;" data-i18n="fDeskTitle">Rounded-Window Garlands, Widget Decor &amp; Studio</h3>
+                <p style="margin-top: 10px; font-size: 15.5px;" data-i18n="fDeskBody">
+                  Adaptive fairy lights, warm ambient glow, and frosted snow caps hug every macOS rounded window corner with instant synchronization across minimize, Stage Manager, and Mission Control. Dress desktop widgets with evergreens, bows, ornaments, and luminous halos — all tuned inside our native Liquid Glass Studio with haptic default-value slider detents.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 3: 6 Seasons Interactive Card -->
           <article class="glass-card span-7 reveal">
             <div class="feature-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>
@@ -1195,55 +1366,44 @@
             </div>
           </article>
 
-          <!-- Bento 3: Rounded-Window Garlands -->
+          <!-- Bento 4: Spatial DSP Audio with Live Preview Button -->
           <article class="glass-card span-5 reveal">
-            <div class="feature-icon champagne">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="4"/><path d="M7 4c1.5 3 3.5 3 5 0 1.5 3 3.5 3 5 0"/></svg>
-            </div>
-            <h3 data-i18n="f2Title">Rounded-Window Garlands</h3>
-            <p data-i18n="f2Body">Adaptive fairy lights and warm edge glow sculpted precisely to macOS rounded window corners — syncing instantaneously across minimize, Stage Manager, and Mission Control.</p>
-          </article>
-
-          <!-- Bento 4, 5, 6: Three balanced cards -->
-          <article class="glass-card span-4 reveal">
             <div class="feature-icon aurora">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><path d="M17 13.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"/></svg>
             </div>
-            <h3 data-i18n="f3Title">Desktop Widget Decor</h3>
-            <p data-i18n="f3Body">Evergreens, frost, velvet bows, baubles, snow globes, and luminous halos — decorate all widgets or cherry-pick individual ones in live desktop preview.</p>
+            <h3 data-i18n="f6Title">Spatial DSP Audio &amp; Call Shield</h3>
+            <p data-i18n="f6Body">Real-time synthesized alpine wind, soft snow, crackling fireplace, and winter chimes — automatically pausing during voice &amp; video calls.</p>
+            <div style="margin-top: 16px;">
+              <button class="ctrl-chip" id="bento-audio-btn" type="button">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span id="bento-audio-label" data-i18n="bentoAudioOff">Preview Procedural Winter Audio</span>
+              </button>
+            </div>
           </article>
 
+          <!-- Bento 5, 6, 7: Bottom Trio -->
           <article class="glass-card span-4 reveal">
             <div class="feature-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
             </div>
             <h3 data-i18n="f5Title">Cozy Companions</h3>
-            <p data-i18n="f5Body">Bring your Dock and desktop to life with an interactive winter Dock mouse, cozy winter cat, and animated winter birds.</p>
+            <p data-i18n="f5Body">Bring your Dock and desktop to life with an interactive Santa Squeak Dock mouse, cozy winter cat, and animated winter birds.</p>
           </article>
 
           <article class="glass-card span-4 reveal">
-            <div class="feature-icon aurora">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.5a9.5 9.5 0 0 1 0 13"/></svg>
-            </div>
-            <h3 data-i18n="f6Title">Spatial DSP Audio &amp; Call Shield</h3>
-            <p data-i18n="f6Body">Synthesized blizzard wind, soft snow, crackling fireplace, and winter chimes — automatically pausing during voice &amp; video calls.</p>
-          </article>
-
-          <!-- Bento 7, 8: Bottom pair -->
-          <article class="glass-card span-6 reveal">
-            <div class="feature-icon">
+            <div class="feature-icon champagne">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
             </div>
-            <h3 data-i18n="f7Title">Live Weather &amp; Astronomical Solar Cycle</h3>
-            <p data-i18n="f7Body">Syncs desktop snowfall and sky palette with live weather in your city and natural sunrise, daylight, dusk, and midnight lighting.</p>
+            <h3 data-i18n="f7Title">Live Weather &amp; Solar Sync</h3>
+            <p data-i18n="f7Body">Syncs snowfall and sky palette with live weather in your city and natural sunrise, daylight, dusk, and midnight lighting.</p>
           </article>
 
-          <article class="glass-card span-6 reveal">
-            <div class="feature-icon champagne">
+          <article class="glass-card span-4 reveal">
+            <div class="feature-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>
             </div>
-            <h3 data-i18n="f8Title">Native Liquid Glass Studio</h3>
-            <p data-i18n="f8Body">Live desktop mirror preview of your real wallpaper, Dock, and widgets, haptic default-value detents on every slider, menu bar popover, and optional Dock icon toggle.</p>
+            <h3 data-i18n="f8Title">Live Desktop Mirror Preview</h3>
+            <p data-i18n="f8Body">Preview every tweak on a real mirror of your own wallpaper, Dock, and widgets — with menu bar control and optional Dock icon toggle.</p>
           </article>
         </div>
       </section>
@@ -1301,8 +1461,35 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         </div>
       </section>
 
+      <!-- FAQ -->
+      <section id="faq" style="padding-top: 26px;">
+        <div class="section-head reveal">
+          <div class="section-kicker" data-i18n="faqKicker">Questions &amp; Answers</div>
+          <h2 data-i18n="faqTitle">Everything you might wonder</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary data-i18n="q1">Is WinterGlow completely free?</summary>
+            <p data-i18n="a1">Yes — 100% free with no subscriptions, ads, watermarks, or locked features. Everything runs locally on your Mac.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q2">Will 60 FPS snow slow down my Mac or drain the battery?</summary>
+            <p data-i18n="a2">WinterGlow is written natively in Swift &amp; Apple Metal (not Electron). It uses ~63 MB of memory, GPU compute particle shaders, automatic Eco throttling on low battery, and instantly pauses when your Mac sleeps.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q3">Why does macOS Gatekeeper show a notice on first launch?</summary>
+            <p data-i18n="a3">As a free independent release, WinterGlow is ad-hoc signed without a paid Apple Developer notarization certificate. Installing with Homebrew <code>--no-quarantine</code> or running <code>xattr -cr /Applications/WinterGlow.app</code> clears the notice in one second.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="q4">How does the Lock Screen snow work with Touch ID?</summary>
+            <p data-i18n="a4">Pressing Touch ID or waking your MacBook activates the native 60 FPS Metal Lock Screen overlay right over your wallpaper (or Alpine twilight scene) and respects your exact macOS display sleep settings on Battery and AC power.</p>
+          </details>
+        </div>
+      </section>
+
       <!-- PRIVACY -->
-      <section id="privacy" style="padding-top: 16px;">
+      <section id="privacy" style="padding-top: 24px;">
         <div class="trust-card reveal">
           <div class="trust-copy">
             <h3 data-i18n="privTitle">100% Local. Zero Telemetry.</h3>
@@ -1337,7 +1524,7 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         navDemo: "Live Demo",
         navFeatures: "Features",
         navInstall: "Install",
-        navPrivacy: "Privacy",
+        navFaq: "FAQ",
         navDownload: "Download",
         eyebrow: "v1.0.0 · Native 60 FPS Metal Engine for macOS",
         heroTitle: "Winter magic,<br />native to your Mac.",
@@ -1349,10 +1536,18 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         tabLock: "Lock Screen & Santa",
         tabDesktop: "Desktop & Garlands",
         tabDmg: "Liquid Glass DMG",
-        ctrlSanta: "✨ Fly Santa Now",
+        stFestive: "Festive",
+        stMoonlit: "Moonlit",
+        stCrystal: "Crystal",
+        ctrlSanta: "✨ Fly Santa",
         ctrlGarlands: "💡 Garlands",
-        ctrlWidgets: "🎄 Widget Decor",
+        ctrlWidgets: "🎄 Widgets",
         ctrlGust: "💨 Wind Gust",
+        ctrlAudioOff: "Winter Audio",
+        ctrlAudioOn: "Playing…",
+        bentoAudioOff: "Preview Procedural Winter Audio",
+        bentoAudioOn: "Stop Winter Soundscape",
+        stageHint: "Interactive 60 FPS preview — click or drag inside the MacBook screen to swirl snowflakes & sparks.",
         m1: "Native Apple Metal GPU",
         m2: "Light Memory Footprint",
         m3: "Compact Liquid Glass DMG",
@@ -1361,22 +1556,20 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         featTitle: "Every detail feels alive at 60&nbsp;FPS",
         featSub: "Built directly on Apple Metal compute & render pipelines for silky motion, zero lag across Spaces, and refined macOS craftsmanship.",
         f4Title: "60 FPS Lock Screen & Flying Santa",
-        f4Body: "Real-time Metal snowfall, starry constellations, and top garlands on your native Touch ID lock screen — automatically matching your macOS sleep timer. Watch Santa's royal sleigh and 6 Arctic reindeer gallop across the sky with continuous dual-runner silk magic ribbons, velocity-streaked golden hoof sparks, and Rudolph's volumetric beam illuminating falling snow.",
+        f4Body: "Real-time Metal snowfall, starry constellations, and top garlands on your native Touch ID lock screen — automatically matching your macOS sleep timer. Watch Santa's royal sleigh and 6 Arctic reindeer gallop across the sky in 3 artistic styles with continuous dual-runner silk magic ribbons, velocity-streaked golden hoof sparks, and Rudolph's volumetric beam illuminating falling snow.",
+        fDeskTitle: "Rounded-Window Garlands, Widget Decor & Studio",
+        fDeskBody: "Adaptive fairy lights, warm ambient glow, and frosted snow caps hug every macOS rounded window corner with instant synchronization across minimize, Stage Manager, and Mission Control. Dress desktop widgets with evergreens, bows, ornaments, and luminous halos — all tuned inside our native Liquid Glass Studio with haptic default-value slider detents.",
         f1Title: "60 FPS Metal Snow & 6 Atmospheric Modes",
         f1Body: "Snow, rain, hail, sakura petals, autumn leaves, and warm fireflies with aerodynamic gusts, parallax depth, screen drifts, frost vignettes, aurora, cursor interaction, and microphone blow-snow physics. Try live particles right on this page:",
         sp0: "❄ Cozy Snow", sp1: "💨 Blizzard", sp2: "🌸 Sakura", sp3: "✨ Fireflies",
-        f2Title: "Rounded-Window Garlands",
-        f2Body: "Adaptive fairy lights and warm edge glow sculpted precisely to macOS rounded window corners — syncing instantaneously across minimize, Stage Manager, and Mission Control.",
-        f3Title: "Desktop Widget Decor",
-        f3Body: "Evergreens, frost, velvet bows, baubles, snow globes, and luminous halos — decorate all widgets or cherry-pick individual ones in live desktop preview.",
-        f5Title: "Cozy Companions",
-        f5Body: "Bring your Dock and desktop to life with an interactive winter Dock mouse, cozy winter cat, and animated winter birds.",
         f6Title: "Spatial DSP Audio & Call Shield",
-        f6Body: "Synthesized blizzard wind, soft snow, crackling fireplace, and winter chimes — automatically pausing during voice & video calls.",
-        f7Title: "Live Weather & Astronomical Solar Cycle",
-        f7Body: "Syncs desktop snowfall and sky palette with live weather in your city and natural sunrise, daylight, dusk, and midnight lighting.",
-        f8Title: "Native Liquid Glass Studio",
-        f8Body: "Live desktop mirror preview of your real wallpaper, Dock, and widgets, haptic default-value detents on every slider, menu bar popover, and optional Dock icon toggle.",
+        f6Body: "Real-time synthesized alpine wind, soft snow, crackling fireplace, and winter chimes — automatically pausing during voice & video calls.",
+        f5Title: "Cozy Companions",
+        f5Body: "Bring your Dock and desktop to life with an interactive Santa Squeak Dock mouse, cozy winter cat, and animated winter birds.",
+        f7Title: "Live Weather & Solar Sync",
+        f7Body: "Syncs snowfall and sky palette with live weather in your city and natural sunrise, daylight, dusk, and midnight lighting.",
+        f8Title: "Live Desktop Mirror Preview",
+        f8Body: "Preview every tweak on a real mirror of your own wallpaper, Dock, and widgets — with menu bar control and optional Dock icon toggle.",
         instKicker: "Quick Setup",
         instTitle: "Install in seconds",
         instSub: "Use our custom Liquid Glass DMG installer or install straight from Terminal via Homebrew.",
@@ -1393,6 +1586,16 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         shaLabel: "SHA-256 Checksum (WinterGlow-1.0.dmg)",
         copyBtn: "Copy",
         copiedBtn: "Copied ✓",
+        faqKicker: "Questions & Answers",
+        faqTitle: "Everything you might wonder",
+        q1: "Is WinterGlow completely free?",
+        a1: "Yes — 100% free with no subscriptions, ads, watermarks, or locked features. Everything runs locally on your Mac.",
+        q2: "Will 60 FPS snow slow down my Mac or drain the battery?",
+        a2: "WinterGlow is written natively in Swift & Apple Metal (not Electron). It uses ~63 MB of memory, GPU compute particle shaders, automatic Eco throttling on low battery, and instantly pauses when your Mac sleeps.",
+        q3: "Why does macOS Gatekeeper show a notice on first launch?",
+        a3: "As a free independent release, WinterGlow is ad-hoc signed without a paid Apple Developer notarization certificate. Installing with Homebrew <code>--no-quarantine</code> or running <code>xattr -cr /Applications/WinterGlow.app</code> clears the notice in one second.",
+        q4: "How does the Lock Screen snow work with Touch ID?",
+        a4: "Pressing Touch ID or waking your MacBook activates the native 60 FPS Metal Lock Screen overlay right over your wallpaper (or Alpine twilight scene) and respects your exact macOS display sleep settings on Battery and AC power.",
         privTitle: "100% Local. Zero Telemetry.",
         privBody: "WinterGlow runs entirely on your Mac. Optional permissions (Accessibility for window garlands, Screen Recording for live desktop preview, Microphone for blow-snow physics) are processed exclusively in local RAM and never recorded or transmitted.",
         privCta: "Download WinterGlow Free",
@@ -1404,15 +1607,17 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
           { ico: "⏸", label: "Paused" }
         ],
         lockHint: "Touch ID or Enter Password",
-        widgetWeather: "Snowfall",
-        widgetCity: "Alpine Valley"
+        widgetWeather: "Heavy Snow",
+        widgetCity: "Alpine Valley",
+        widgetMonth: "DECEMBER",
+        widgetEvent: "WinterGlow 60 FPS"
       },
       ru: {
         pageTitle: "WinterGlow — зимняя атмосфера 60 FPS на Metal для macOS",
         navDemo: "Живое демо",
         navFeatures: "Возможности",
         navInstall: "Установка",
-        navPrivacy: "Приватность",
+        navFaq: "Вопросы",
         navDownload: "Скачать",
         eyebrow: "v1.0.0 · Нативный движок Metal 60 FPS для macOS",
         heroTitle: "Зимняя сказка,<br />родная для вашего Mac.",
@@ -1424,10 +1629,18 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         tabLock: "Экран блокировки и Санта",
         tabDesktop: "Рабочий стол и гирлянды",
         tabDmg: "Liquid Glass установщик",
+        stFestive: "Праздничный",
+        stMoonlit: "Лунный",
+        stCrystal: "Хрусталь",
         ctrlSanta: "✨ Запустить Санту",
         ctrlGarlands: "💡 Гирлянды",
-        ctrlWidgets: "🎄 Декор виджетов",
+        ctrlWidgets: "🎄 Виджеты",
         ctrlGust: "💨 Порыв метели",
+        ctrlAudioOff: "Звук зимы",
+        ctrlAudioOn: "Играет…",
+        bentoAudioOff: "Послушать процедурный зимний звук",
+        bentoAudioOn: "Остановить звук зимы",
+        stageHint: "Интерактивное 60 FPS демо — кликай или води мышью по экрану MacBook, чтобы закрутить снег и искры.",
         m1: "Нативный GPU Apple Metal",
         m2: "Бережный расход памяти",
         m3: "Компактный Liquid Glass DMG",
@@ -1436,22 +1649,20 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         featTitle: "Каждая деталь оживает в&nbsp;60&nbsp;FPS",
         featSub: "Прямые compute и render-пайплайны Apple Metal дают идеальную плавность, мгновенный отклик без лагов и выверенный дизайн macOS.",
         f4Title: "Экран блокировки 60 FPS и полёт Санты",
-        f4Body: "Живой снег на Metal, звёздное небо и гирлянды прямо на нативном экране блокировки Touch ID — автоматически подстраивается под системный таймер сна macOS. Королевские сани и 6 арктических оленей летят с двойной шёлковой магической лентой, искрами от копыт и объёмным лучом Рудольфа, подсвечивающим падающий снег.",
+        f4Body: "Живой снег на Metal, звёздное небо и гирлянды прямо на нативном экране блокировки Touch ID — автоматически подстраивается под системный таймер сна macOS. Королевские сани и 6 арктических оленей летят в 3 художественных стилях с двойной шёлковой лентой, искрами от копыт и объёмным лучом Рудольфа, подсвечивающим падающий снег.",
+        fDeskTitle: "Гирлянды на скруглённых окнах, виджеты и студия",
+        fDeskBody: "Адаптивные гирлянды, тёплая подсветка и снежные шапки точно повторяют скруглённые углы окон macOS без задержек при сворачивании, Stage Manager и Mission Control. Украшайте виджеты хвоей, бантами, шарами и ореолами — всё настраивается в нативной Liquid Glass Studio с магнитными метками значений по умолчанию.",
         f1Title: "Снег 60 FPS и 6 сезонных режимов",
         f1Body: "Снег, дождь, град, лепестки сакуры, осенние листья и светлячки с порывами ветра, глубиной слоёв, сугробами, морозной виньеткой, северным сиянием, реакцией на курсор и дуновением в микрофон. Попробуйте прямо на сайте:",
         sp0: "❄ Уютный снег", sp1: "💨 Метель", sp2: "🌸 Сакура", sp3: "✨ Светлячки",
-        f2Title: "Гирлянды на скруглённых окнах",
-        f2Body: "Адаптивные гирлянды и тёплая подсветка, точно повторяющие скругления окон macOS — без задержек при сворачивании, Stage Manager и Mission Control.",
-        f3Title: "Декор виджетов рабочего стола",
-        f3Body: "Хвоя, иней, бархатные банты, ёлочные и снежные шары, сияющие ореолы — можно украсить все виджеты или выбрать отдельные прямо в живом предпросмотре.",
+        f6Title: "Пространственный звук и Call Shield",
+        f6Body: "Синтезируемые в реальном времени альпийский ветер, мягкий снег, треск камина и зимние колокольчики — с автопаузой во время звонков.",
         f5Title: "Уютные компаньоны",
         f5Body: "Интерактивный зимний мышонок у Dock, уютный зимний кот и анимированные птицы прямо на вашем рабочем столе.",
-        f6Title: "Пространственный звук и Call Shield",
-        f6Body: "Синтезируемые в реальном времени метель, мягкий снег, треск камина и колокольчики — с автопаузой во время звонков.",
         f7Title: "Живая погода и солнечный цикл",
         f7Body: "Синхронизирует осадки и палитру неба с реальной погодой вашего города и естественным освещением по времени суток.",
-        f8Title: "Студия в стиле Liquid Glass",
-        f8Body: "Живое зеркало вашего рабочего стола (реальные обои, Dock и виджеты), магнитные метки значений по умолчанию на ползунках, меню сверху и переключение иконки в Dock.",
+        f8Title: "Живое зеркало рабочего стола",
+        f8Body: "Предпросмотр каждой настройки прямо на ваших реальных обоях, Dock и виджетах — с меню в строке состояния и переключением иконки в Dock.",
         instKicker: "Быстрый старт",
         instTitle: "Установка за пару секунд",
         instSub: "Выберите красивый Liquid Glass установщик (.dmg) или установите прямо из Терминала через Homebrew.",
@@ -1468,6 +1679,16 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         shaLabel: "Контрольная сумма SHA-256 (WinterGlow-1.0.dmg)",
         copyBtn: "Копировать",
         copiedBtn: "Скопировано ✓",
+        faqKicker: "Частые вопросы",
+        faqTitle: "Всё, что важно знать",
+        q1: "WinterGlow действительно полностью бесплатный?",
+        a1: "Да — 100% бесплатно, без подписок, рекламы, водяных знаков и скрытых платных функций. Всё работает локально на вашем Mac.",
+        q2: "Снег в 60 FPS не тормозит Mac и не сажает батарею?",
+        a2: "WinterGlow написан нативно на Swift и Apple Metal (никакого Electron). Приложение занимает около ~63 МБ памяти, использует GPU compute-шейдеры, автоматически включает эко-режим на низком заряде и мгновенно засыпает вместе с Mac.",
+        q3: "Почему macOS Gatekeeper показывает предупреждение при первом запуске?",
+        a3: "Поскольку проект бесплатный и независимый, сборка подписана локально без платного сертификата нотаризации Apple Developer. Установка через Homebrew с <code>--no-quarantine</code> или команда <code>xattr -cr /Applications/WinterGlow.app</code> снимает предупреждение за секунду.",
+        q4: "Как работает снег на экране блокировки с Touch ID?",
+        a4: "При нажатии Touch ID или пробуждении MacBook автоматически запускается нативный 60 FPS Metal-оверлей прямо поверх ваших обоев (или альпийской сцены), точно соблюдая системные настройки сна macOS от батареи и от сети.",
         privTitle: "100% локально. Без телеметрии.",
         privBody: "WinterGlow работает полностью на вашем Mac. Дополнительные разрешения (Универсальный доступ, Запись экрана, Микрофон) обрабатываются исключительно в оперативной памяти устройства и никуда не отправляются.",
         privCta: "Скачать WinterGlow бесплатно",
@@ -1480,7 +1701,9 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         ],
         lockHint: "Touch ID или введите пароль",
         widgetWeather: "Снегопад",
-        widgetCity: "Альпы"
+        widgetCity: "Альпы",
+        widgetMonth: "ДЕКАБРЬ",
+        widgetEvent: "WinterGlow 60 FPS"
       }
     };
 
@@ -1488,8 +1711,9 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
     const savedLang = localStorage.getItem("wg_lang");
     if (savedLang === "ru" || savedLang === "en") currentLang = savedLang;
 
-    let snowModeIdx = 0; // 0: Cozy, 1: Blizzard, 2: Sakura, 3: Fireflies, 4: Off
+    let snowModeIdx = 0;
     let ghStarCount = 0;
+    let audioPlaying = false;
 
     function updateSnowUI() {
       const m = I18N[currentLang].snowModes[snowModeIdx];
@@ -1498,6 +1722,18 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       document.querySelectorAll(".season-pill").forEach(p => {
         p.classList.toggle("active", Number(p.getAttribute("data-set-snow")) === snowModeIdx);
       });
+    }
+
+    function updateAudioUI() {
+      const dict = I18N[currentLang];
+      const b1 = document.getElementById("ctrl-audio");
+      const b2 = document.getElementById("bento-audio-btn");
+      [b1, b2].forEach(b => {
+        b.classList.toggle("playing", audioPlaying);
+        b.classList.toggle("aurora-on", audioPlaying);
+      });
+      document.getElementById("ctrl-audio-label").textContent = audioPlaying ? dict.ctrlAudioOn : dict.ctrlAudioOff;
+      document.getElementById("bento-audio-label").textContent = audioPlaying ? dict.bentoAudioOn : dict.bentoAudioOff;
     }
 
     function applyLang(lang) {
@@ -1516,12 +1752,13 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
       updateSnowUI();
+      updateAudioUI();
+      renderDemoOnce();
     }
 
     document.getElementById("btn-ru").addEventListener("click", () => applyLang("ru"));
     document.getElementById("btn-en").addEventListener("click", () => applyLang("en"));
 
-    // Optional live GitHub star badge
     fetch("https://api.github.com/repos/gona321/WinterGlow")
       .then(r => r.ok ? r.json() : null)
       .then(d => {
@@ -1533,7 +1770,118 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       .catch(() => {});
 
     // ============================================================
-    // 2. CURSOR-REACTIVE LIQUID GLASS SPECULAR SHEEN + SCROLL REVEAL
+    // 2. PROCEDURAL WEB AUDIO DSP WINTER SOUNDSCAPE (ON DEMAND)
+    // ============================================================
+    let audioCtx = null, masterGain = null, chimeTimer = null, crackleTimer = null;
+
+    function toggleWinterAudio() {
+      if (audioPlaying) {
+        audioPlaying = false;
+        updateAudioUI();
+        if (chimeTimer) { clearInterval(chimeTimer); chimeTimer = null; }
+        if (crackleTimer) { clearInterval(crackleTimer); crackleTimer = null; }
+        if (masterGain && audioCtx) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.45);
+          setTimeout(() => { if (!audioPlaying && audioCtx) { audioCtx.close().catch(()=>{}); audioCtx = null; masterGain = null; } }, 520);
+        }
+        return;
+      }
+
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.32, audioCtx.currentTime + 1.2);
+        masterGain.connect(audioCtx.destination);
+
+        // Pink-noise wind buffer (3s seamless)
+        const sr = audioCtx.sampleRate;
+        const len = sr * 3;
+        const buf = audioCtx.createBuffer(2, len, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const out = buf.getChannelData(ch);
+          let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+            b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+            b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+            out[i] = (b0+b1+b2+b3+b4+b5+b6 + w*0.5362) * 0.045;
+            b6 = w * 0.115926;
+          }
+        }
+
+        // Layer 1: Gentle modulated Alpine wind
+        const windSrc = audioCtx.createBufferSource();
+        windSrc.buffer = buf; windSrc.loop = true;
+        const windFilter = audioCtx.createBiquadFilter();
+        windFilter.type = "bandpass"; windFilter.frequency.value = 390; windFilter.Q.value = 1.6;
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.14; lfoGain.gain.value = 160;
+        lfo.connect(lfoGain); lfoGain.connect(windFilter.frequency);
+        const windGain = audioCtx.createGain(); windGain.gain.value = 0.58;
+        windSrc.connect(windFilter); windFilter.connect(windGain); windGain.connect(masterGain);
+        windSrc.start(); lfo.start();
+
+        // Layer 2: Warm low fireplace rumble
+        const fireSrc = audioCtx.createBufferSource();
+        fireSrc.buffer = buf; fireSrc.loop = true;
+        const fireLP = audioCtx.createBiquadFilter();
+        fireLP.type = "lowpass"; fireLP.frequency.value = 155;
+        const fireGain = audioCtx.createGain(); fireGain.gain.value = 0.42;
+        fireSrc.connect(fireLP); fireLP.connect(fireGain); fireGain.connect(masterGain);
+        fireSrc.start();
+
+        // Layer 3: Soft fireplace micro-crackles
+        crackleTimer = setInterval(() => {
+          if (!audioCtx || !masterGain || Math.random() > 0.52) return;
+          const now = audioCtx.currentTime;
+          const popBuf = audioCtx.createBuffer(1, Math.floor(sr * 0.014), sr);
+          const d = popBuf.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.22));
+          const s = audioCtx.createBufferSource(); s.buffer = popBuf;
+          const hp = audioCtx.createBiquadFilter(); hp.type = "bandpass"; hp.frequency.value = 1800 + Math.random() * 2200; hp.Q.value = 2.0;
+          const g = audioCtx.createGain(); g.gain.value = 0.14 + Math.random() * 0.16;
+          s.connect(hp); hp.connect(g); g.connect(masterGain); s.start(now);
+        }, 260);
+
+        // Layer 4: Delicate crystalline winter celesta chimes (C-major9 pentatonic)
+        const chimeNotes = [523.25, 587.33, 659.25, 783.99, 987.77, 1046.50, 1174.66];
+        const playChime = () => {
+          if (!audioCtx || !masterGain) return;
+          const now = audioCtx.currentTime;
+          const freq = chimeNotes[Math.floor(Math.random() * chimeNotes.length)];
+          const osc = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "sine"; osc.frequency.value = freq;
+          osc2.type = "triangle"; osc2.frequency.value = freq * 2.0;
+          const g2 = audioCtx.createGain(); g2.gain.value = 0.14;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+          osc.connect(g); osc2.connect(g2); g2.connect(g); g.connect(masterGain);
+          osc.start(now); osc2.start(now);
+          osc.stop(now + 2.9); osc2.stop(now + 2.9);
+        };
+        setTimeout(playChime, 450);
+        chimeTimer = setInterval(() => { if (Math.random() < 0.72) playChime(); }, 2800);
+
+        audioPlaying = true;
+        updateAudioUI();
+      } catch (_) {}
+    }
+
+    document.getElementById("ctrl-audio").addEventListener("click", toggleWinterAudio);
+    document.getElementById("bento-audio-btn").addEventListener("click", toggleWinterAudio);
+
+    // ============================================================
+    // 3. CURSOR-REACTIVE LIQUID GLASS SPECULAR SHEEN + SCROLL REVEAL
     // ============================================================
     document.querySelectorAll(".glass-card").forEach(card => {
       card.addEventListener("pointermove", e => {
@@ -1546,18 +1894,14 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            obs.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) { entry.target.classList.add("in"); obs.unobserve(entry.target); }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.10 });
       document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
     } else {
       document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
     }
 
-    // Copy buttons
     document.querySelectorAll(".copy-btn").forEach(btn => {
       btn.addEventListener("click", async () => {
         const target = document.getElementById(btn.getAttribute("data-copy"));
@@ -1566,16 +1910,13 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
           await navigator.clipboard.writeText(target.textContent.trim());
           btn.classList.add("copied");
           btn.textContent = I18N[currentLang].copiedBtn;
-          setTimeout(() => {
-            btn.classList.remove("copied");
-            btn.textContent = I18N[currentLang].copyBtn;
-          }, 1800);
+          setTimeout(() => { btn.classList.remove("copied"); btn.textContent = I18N[currentLang].copyBtn; }, 1800);
         } catch (_) {}
       });
     });
 
     // ============================================================
-    // 3. FULL-PAGE 60 FPS SEASONAL PARTICLES CANVAS
+    // 4. FULL-PAGE 60 FPS SEASONAL PARTICLES CANVAS
     // ============================================================
     const bgCanvas = document.getElementById("snow-canvas");
     const bgCtx = bgCanvas.getContext("2d");
@@ -1592,10 +1933,8 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
     let pointerWind = 0, targetPointerWind = 0;
 
     function resizeBg() {
-      BW = window.innerWidth;
-      BH = window.innerHeight;
-      bgCanvas.width = Math.floor(BW * dpr);
-      bgCanvas.height = Math.floor(BH * dpr);
+      BW = window.innerWidth; BH = window.innerHeight;
+      bgCanvas.width = Math.floor(BW * dpr); bgCanvas.height = Math.floor(BH * dpr);
       bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
@@ -1632,68 +1971,107 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
     document.querySelectorAll(".season-pill").forEach(p => {
       p.addEventListener("click", () => setSnowMode(Number(p.getAttribute("data-set-snow"))));
     });
-
     window.addEventListener("mousemove", e => {
       targetPointerWind = ((e.clientX / Math.max(1, BW)) - 0.5) * 1.45;
     });
 
     // ============================================================
-    // 4. LIVE 60 FPS INTERACTIVE MACBOOK DEMO (LOCK SCREEN + DESKTOP)
+    // 5. LIVE 60 FPS INTERACTIVE MACBOOK DEMO (3 SANTA STYLES + RICH DESKTOP + CLICK VORTEX)
     // ============================================================
     const demoCanvas = document.getElementById("demo-canvas");
     const dCtx = demoCanvas.getContext("2d");
     const dmgView = document.getElementById("dmg-view");
     const macNotch = document.getElementById("macbook-notch");
 
-    let activeScene = "lockscreen"; // "lockscreen" | "desktop" | "dmg"
+    let activeScene = "lockscreen";
+    let santaStyle = "festive"; // "festive" | "moonlit" | "crystal"
     let showGarlands = true;
     let showWidgets = true;
     let gustEnergy = 0;
-    let demoHoverX = 0.5;
+    let demoHoverX = 0.5, demoHoverY = 0.5;
     let DW = 900, DH = 562;
 
-    // Load our REAL 8-frame galloping Santa sprite sheet + real app icon!
-    const santaSheet = new Image();
-    santaSheet.src = "assets/santa-sheet.png";
-    const appIconImg = new Image();
-    appIconImg.src = "assets/app-icon.png";
+    // Load ALL 3 REAL 8-frame galloping Santa sprite sheets + real app icon + alpine wallpaper!
+    const santaSheets = {
+      festive: new Image(),
+      moonlit: new Image(),
+      crystal: new Image()
+    };
+    santaSheets.festive.src = "assets/santa-sheet.png";
+    santaSheets.moonlit.src = "assets/santa-sheet-moonlit.png";
+    santaSheets.crystal.src = "assets/santa-sheet-crystal.png";
 
-    let santaProgress = 0.22; // start right in the hero frame on load!
+    const appIconImg = new Image(); appIconImg.src = "assets/app-icon.png";
+    const alpineWallImg = new Image(); alpineWallImg.src = "assets/backdrop.jpg";
+
+    let santaProgress = 0.44;
     let santaActive = true;
     let santaCooldown = 0;
     let santaTrail = [];
     let hoofSparks = [];
+    let burstSparks = [];
+    let shootingStar = null;
 
-    // Demo snowfall + static starfield
-    const demoStars = Array.from({ length: 78 }, () => ({
-      x: Math.random(),
-      y: 0.06 + Math.random() * 0.62,
-      r: 0.7 + Math.random() * 1.4,
-      tw: Math.random() * Math.PI * 2,
-      sp: 0.015 + Math.random() * 0.025
+    // Animated Santa Squeak Dock Mouse companion state!
+    let mouseXNorm = 0.38, mouseDir = 1, mousePause = 0;
+
+    const demoStars = Array.from({ length: 84 }, () => ({
+      x: Math.random(), y: 0.06 + Math.random() * 0.62,
+      r: 0.7 + Math.random() * 1.4, tw: Math.random() * Math.PI * 2
     }));
 
-    const demoFlakes = Array.from({ length: 135 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      d: 0.35 + Math.random() * 0.95,
-      ph: Math.random() * Math.PI * 2,
-      fr: 0.014 + Math.random() * 0.02
+    const demoFlakes = Array.from({ length: 145 }, () => ({
+      x: Math.random(), y: Math.random(),
+      d: 0.35 + Math.random() * 0.95, ph: Math.random() * Math.PI * 2,
+      fr: 0.014 + Math.random() * 0.02, vx: 0, vy: 0
     }));
 
     function resizeDemo() {
       const rect = demoCanvas.getBoundingClientRect();
       if (rect.width < 10) return;
-      DW = rect.width;
-      DH = rect.height;
-      demoCanvas.width = Math.floor(DW * dpr);
-      demoCanvas.height = Math.floor(DH * dpr);
+      DW = rect.width; DH = rect.height;
+      demoCanvas.width = Math.floor(DW * dpr); demoCanvas.height = Math.floor(DH * dpr);
       dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    demoCanvas.addEventListener("mousemove", e => {
+    function spawnSwirlBurst(px, py) {
+      for (let i = 0; i < 22; i++) {
+        const ang = (i / 22) * Math.PI * 2 + Math.random() * 0.3;
+        const spd = 1.2 + Math.random() * 2.8;
+        burstSparks.push({
+          x: px, y: py,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.5,
+          life: 1.0,
+          r: 1.2 + Math.random() * 2.2,
+          warm: Math.random() < 0.45
+        });
+      }
+      // Push nearby snowflakes outward in a swirling breeze!
+      for (const f of demoFlakes) {
+        const dx = f.x * DW - px, dy = f.y * DH - py;
+        const dist = Math.hypot(dx, dy);
+        if (dist < DW * 0.22 && dist > 1) {
+          const force = (1 - dist / (DW * 0.22)) * 0.012;
+          f.vx += (dx / dist) * force;
+          f.vy += (dy / dist) * force - 0.004;
+        }
+      }
+    }
+
+    let isDraggingDemo = false;
+    demoCanvas.addEventListener("pointerdown", e => {
+      isDraggingDemo = true;
       const r = demoCanvas.getBoundingClientRect();
-      demoHoverX = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      spawnSwirlBurst(e.clientX - r.left, e.clientY - r.top);
+    });
+    window.addEventListener("pointerup", () => { isDraggingDemo = false; });
+    demoCanvas.addEventListener("pointermove", e => {
+      const r = demoCanvas.getBoundingClientRect();
+      const lx = e.clientX - r.left, ly = e.clientY - r.top;
+      demoHoverX = Math.max(0, Math.min(1, lx / r.width));
+      demoHoverY = Math.max(0, Math.min(1, ly / r.height));
+      if (isDraggingDemo && Math.random() < 0.45) spawnSwirlBurst(lx, ly);
     });
 
     function syncStageControls() {
@@ -1702,10 +2080,12 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       const isDmg  = activeScene === "dmg";
       dmgView.classList.toggle("visible", isDmg);
       macNotch.style.opacity = isDmg ? "0" : "1";
-      document.getElementById("ctrl-santa").style.display    = isLock ? "inline-flex" : "none";
-      document.getElementById("ctrl-widgets").style.display  = isDesk ? "inline-flex" : "none";
-      document.getElementById("ctrl-garlands").style.display = isDmg  ? "none" : "inline-flex";
-      document.getElementById("ctrl-gust").style.display     = isDmg  ? "none" : "inline-flex";
+      document.getElementById("santa-style-group").style.display = isLock ? "inline-flex" : "none";
+      document.getElementById("ctrl-santa").style.display        = isLock ? "inline-flex" : "none";
+      document.getElementById("ctrl-widgets").style.display      = isDesk ? "inline-flex" : "none";
+      document.getElementById("ctrl-garlands").style.display     = isDmg  ? "none" : "inline-flex";
+      document.getElementById("ctrl-gust").style.display         = isDmg  ? "none" : "inline-flex";
+      document.getElementById("stage-hint").style.opacity        = isDmg  ? "0.35" : "1";
     }
 
     function renderDemoOnce() {
@@ -1714,8 +2094,9 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       else if (activeScene === "desktop") drawDesktopDemo(t, 1);
     }
 
-    santaSheet.onload = renderDemoOnce;
+    Object.values(santaSheets).forEach(img => { img.onload = renderDemoOnce; });
     appIconImg.onload = renderDemoOnce;
+    alpineWallImg.onload = renderDemoOnce;
 
     document.querySelectorAll(".stage-tab").forEach(tab => {
       tab.addEventListener("click", () => {
@@ -1723,6 +2104,15 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         document.querySelectorAll(".stage-tab").forEach(t => t.classList.toggle("active", t === tab));
         if (activeScene === "lockscreen" && !santaActive) triggerSanta();
         syncStageControls();
+        renderDemoOnce();
+      });
+    });
+
+    document.querySelectorAll(".style-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        santaStyle = btn.getAttribute("data-santa-style");
+        document.querySelectorAll(".style-btn").forEach(b => b.classList.toggle("active", b === btn));
+        if (!santaActive) triggerSanta();
         renderDemoOnce();
       });
     });
@@ -1737,125 +2127,116 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
 
     document.getElementById("ctrl-santa").addEventListener("click", () => { triggerSanta(); renderDemoOnce(); });
     document.getElementById("ctrl-garlands").addEventListener("click", e => {
-      showGarlands = !showGarlands;
-      e.currentTarget.classList.toggle("active", showGarlands);
-      renderDemoOnce();
+      showGarlands = !showGarlands; e.currentTarget.classList.toggle("active", showGarlands); renderDemoOnce();
     });
     document.getElementById("ctrl-widgets").addEventListener("click", e => {
-      showWidgets = !showWidgets;
-      e.currentTarget.classList.toggle("active", showWidgets);
-      renderDemoOnce();
+      showWidgets = !showWidgets; e.currentTarget.classList.toggle("active", showWidgets); renderDemoOnce();
     });
-    document.getElementById("ctrl-gust").addEventListener("click", () => {
-      gustEnergy = 1.0;
-      renderDemoOnce();
-    });
+    document.getElementById("ctrl-gust").addEventListener("click", () => { gustEnergy = 1.0; renderDemoOnce(); });
 
     function drawRoundRect(c, x, y, w, h, r) {
       c.beginPath();
-      c.moveTo(x + r, y);
-      c.arcTo(x + w, y, x + w, y + h, r);
-      c.arcTo(x + w, y + h, x, y + h, r);
-      c.arcTo(x, y + h, x, y, r);
-      c.arcTo(x, y, x + w, y, r);
-      c.closePath();
+      c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r); c.closePath();
     }
 
     function drawSoftGlow(c, x, y, r, rgbaCore, rgbaMid) {
       const g = c.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, rgbaCore);
-      g.addColorStop(0.45, rgbaMid);
-      g.addColorStop(1, "rgba(0,0,0,0)");
-      c.fillStyle = g;
-      c.beginPath();
-      c.arc(x, y, r, 0, Math.PI * 2);
-      c.fill();
+      g.addColorStop(0, rgbaCore); g.addColorStop(0.45, rgbaMid); g.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
     }
 
     function drawFairyGarlandCurve(c, x0, y0, cx, cy, x1, y1, count, t) {
       c.save();
-      c.strokeStyle = "rgba(215, 228, 255, 0.34)";
+      c.strokeStyle = "rgba(215, 228, 255, 0.36)";
       c.lineWidth = 1.4;
-      c.beginPath();
-      c.moveTo(x0, y0);
-      c.quadraticCurveTo(cx, cy, x1, y1);
-      c.stroke();
-
-      const palette = [
-        [255, 220, 146], // Champagne gold
-        [194, 220, 255], // Glacier ice
-        [248, 194, 184], // Warm rose
-        [176, 236, 224]  // Aurora frost
-      ];
+      c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, x1, y1); c.stroke();
+      const palette = [[255,220,146],[194,220,255],[248,194,184],[176,236,224]];
       for (let i = 1; i < count; i++) {
-        const u = i / count;
-        const mu = 1 - u;
-        const bx = mu * mu * x0 + 2 * mu * u * cx + u * u * x1;
-        const by = mu * mu * y0 + 2 * mu * u * cy + u * u * y1 + 3;
+        const u = i / count, mu = 1 - u;
+        const bx = mu*mu*x0 + 2*mu*u*cx + u*u*x1;
+        const by = mu*mu*y0 + 2*mu*u*cy + u*u*y1 + 3;
         const pulse = 0.68 + 0.32 * Math.sin(t * 2.6 + i * 1.35);
         const col = palette[i % palette.length];
-        drawSoftGlow(c, bx, by, 14 * pulse, `rgba(${col[0]},${col[1]},${col[2]},${(0.50 * pulse).toFixed(2)})`, `rgba(${col[0]},${col[1]},${col[2]},${(0.14 * pulse).toFixed(2)})`);
-        c.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${(0.95 * pulse).toFixed(2)})`;
-        c.beginPath();
-        c.arc(bx, by, 2.7, 0, Math.PI * 2);
-        c.fill();
-        c.fillStyle = "rgba(255,255,255,0.95)";
-        c.beginPath();
-        c.arc(bx - 0.5, by - 0.5, 1.1, 0, Math.PI * 2);
-        c.fill();
+        drawSoftGlow(c, bx, by, 14 * pulse, `rgba(${col[0]},${col[1]},${col[2]},${(0.52*pulse).toFixed(2)})`, `rgba(${col[0]},${col[1]},${col[2]},${(0.14*pulse).toFixed(2)})`);
+        c.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${(0.96*pulse).toFixed(2)})`;
+        c.beginPath(); c.arc(bx, by, 2.7, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "rgba(255,255,255,0.96)";
+        c.beginPath(); c.arc(bx - 0.5, by - 0.5, 1.1, 0, Math.PI * 2); c.fill();
       }
       c.restore();
     }
 
-    function drawLockScreenDemo(t, dt) {
-      // 1. Nocturnal Alpine Twilight Sky
-      const sky = dCtx.createLinearGradient(0, 0, 0, DH);
-      sky.addColorStop(0, "#090f20");
-      sky.addColorStop(0.42, "#121d38");
-      sky.addColorStop(0.78, "#1c2a4b");
-      sky.addColorStop(1, "#23304f");
-      dCtx.fillStyle = sky;
-      dCtx.fillRect(0, 0, DW, DH);
-
-      // Gentle breathing aurora wash
-      const ax = DW * (0.34 + 0.06 * Math.sin(t * 0.45));
-      drawSoftGlow(dCtx, ax, DH * 0.28, DW * 0.36, "rgba(116, 198, 186, 0.16)", "rgba(116, 198, 186, 0.04)");
-      drawSoftGlow(dCtx, DW * 0.70, DH * 0.34, DW * 0.38, "rgba(126, 148, 224, 0.18)", "rgba(126, 148, 224, 0.04)");
-
-      // 2. Twinkling stars
-      for (const s of demoStars) {
-        const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.8 + s.tw));
-        dCtx.fillStyle = `rgba(240, 246, 255, ${a.toFixed(2)})`;
+    function drawBurstSparks(dt) {
+      for (let i = burstSparks.length - 1; i >= 0; i--) {
+        const s = burstSparks[i];
+        s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 0.04 * dt; s.life -= 0.026 * dt;
+        if (s.life <= 0) { burstSparks.splice(i, 1); continue; }
+        dCtx.fillStyle = s.warm
+          ? `rgba(255, 232, 168, ${(s.life * 0.92).toFixed(2)})`
+          : `rgba(218, 238, 255, ${(s.life * 0.92).toFixed(2)})`;
         dCtx.beginPath();
-        dCtx.arc(s.x * DW, s.y * DH, s.r, 0, Math.PI * 2);
+        dCtx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
         dCtx.fill();
       }
+    }
 
-      // 3. Layered snowy alpine ridges
+    function drawLockScreenDemo(t, dt) {
+      const sky = dCtx.createLinearGradient(0, 0, 0, DH);
+      sky.addColorStop(0, "#080e1e");
+      sky.addColorStop(0.42, "#111c36");
+      sky.addColorStop(0.78, "#1b2949");
+      sky.addColorStop(1, "#222f4d");
+      dCtx.fillStyle = sky; dCtx.fillRect(0, 0, DW, DH);
+
+      const ax = DW * (0.34 + 0.06 * Math.sin(t * 0.45));
+      drawSoftGlow(dCtx, ax, DH * 0.28, DW * 0.36, "rgba(116, 198, 186, 0.17)", "rgba(116, 198, 186, 0.04)");
+      drawSoftGlow(dCtx, DW * 0.70, DH * 0.34, DW * 0.38, "rgba(126, 148, 224, 0.19)", "rgba(126, 148, 224, 0.04)");
+
+      // Twinkling stars
+      for (const s of demoStars) {
+        const a = 0.24 + 0.66 * (0.5 + 0.5 * Math.sin(t * 1.8 + s.tw));
+        dCtx.fillStyle = `rgba(240, 246, 255, ${a.toFixed(2)})`;
+        dCtx.beginPath(); dCtx.arc(s.x * DW, s.y * DH, s.r, 0, Math.PI * 2); dCtx.fill();
+      }
+
+      // Occasional delicate shooting star
+      if (!shootingStar && Math.random() < 0.004 * dt) {
+        shootingStar = { x: DW * (0.15 + Math.random() * 0.55), y: DH * (0.08 + Math.random() * 0.22), vx: 6.5, vy: 2.2, life: 1.0 };
+      }
+      if (shootingStar) {
+        shootingStar.x += shootingStar.vx * dt; shootingStar.y += shootingStar.vy * dt; shootingStar.life -= 0.025 * dt;
+        if (shootingStar.life <= 0) { shootingStar = null; }
+        else {
+          const sg = dCtx.createLinearGradient(shootingStar.x, shootingStar.y, shootingStar.x - 52, shootingStar.y - 18);
+          sg.addColorStop(0, `rgba(255, 252, 240, ${(shootingStar.life * 0.92).toFixed(2)})`);
+          sg.addColorStop(1, "rgba(180, 215, 255, 0)");
+          dCtx.strokeStyle = sg; dCtx.lineWidth = 1.8; dCtx.lineCap = "round";
+          dCtx.beginPath(); dCtx.moveTo(shootingStar.x, shootingStar.y); dCtx.lineTo(shootingStar.x - 52, shootingStar.y - 18); dCtx.stroke();
+        }
+      }
+
+      // Alpine mountain silhouettes
       const drawRidge = (pts, topC, botC) => {
-        dCtx.beginPath();
-        dCtx.moveTo(0, DH);
+        dCtx.beginPath(); dCtx.moveTo(0, DH);
         for (const [px, py] of pts) dCtx.lineTo(px * DW, py * DH);
-        dCtx.lineTo(DW, DH);
-        dCtx.closePath();
+        dCtx.lineTo(DW, DH); dCtx.closePath();
         const g = dCtx.createLinearGradient(0, DH * 0.56, 0, DH);
-        g.addColorStop(0, topC);
-        g.addColorStop(1, botC);
-        dCtx.fillStyle = g;
-        dCtx.fill();
+        g.addColorStop(0, topC); g.addColorStop(1, botC);
+        dCtx.fillStyle = g; dCtx.fill();
       };
       drawRidge([[0,0.78],[0.15,0.65],[0.30,0.75],[0.46,0.62],[0.62,0.74],[0.78,0.60],[0.92,0.71],[1,0.68]], "#34466c", "#151f38");
       drawRidge([[0,0.84],[0.19,0.74],[0.36,0.83],[0.56,0.72],[0.73,0.80],[0.88,0.70],[1,0.80]], "#222f4d", "#0e1528");
 
-      // 4. Live real-time macOS Lock Screen Clock
+      // Live real-time Lock Screen clock
       const nowDate = new Date();
       const hh = String(nowDate.getHours()).padStart(2, "0");
       const mm = String(nowDate.getMinutes()).padStart(2, "0");
       const dateStr = nowDate.toLocaleDateString(currentLang === "ru" ? "ru-RU" : "en-US", { weekday: "long", month: "long", day: "numeric" });
       dCtx.save();
       dCtx.textAlign = "center";
-      dCtx.shadowColor = "rgba(5, 8, 22, 0.35)";
-      dCtx.shadowBlur = 14;
+      dCtx.shadowColor = "rgba(5, 8, 22, 0.35)"; dCtx.shadowBlur = 14;
       dCtx.fillStyle = "rgba(238, 244, 255, 0.85)";
       dCtx.font = `600 ${Math.max(12, DW * 0.019)}px -apple-system, BlinkMacSystemFont, sans-serif`;
       dCtx.fillText(dateStr.charAt(0).toUpperCase() + dateStr.slice(1), DW * 0.5, DH * 0.145);
@@ -1864,21 +2245,24 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       dCtx.fillText(`${hh}:${mm}`, DW * 0.5, DH * 0.285);
       dCtx.restore();
 
-      // 5. Top Fairy-Light Garlands draping gracefully around the MacBook notch
       if (showGarlands) {
         drawFairyGarlandCurve(dCtx, 10, 2, DW * 0.21, DH * 0.10, DW * 0.43, 2, 8, t);
         drawFairyGarlandCurve(dCtx, DW * 0.57, 2, DW * 0.79, DH * 0.10, DW - 10, 2, 8, t + 1.4);
       }
 
-      // 6. REAL IN-APP GALLOPING SANTA & 6 REINDEER FLIGHT ENGINE!
+      // Style-aware palette for ribbon, sparks, and Rudolph beam!
+      const stylePalette = {
+        festive: { r1: "255,228,168", r2: "180,224,255", spark: "255,226,138", beam: "255,118,102", lantern: "255,224,148" },
+        moonlit: { r1: "212,226,255", r2: "255,226,178", spark: "228,238,255", beam: "255,126,112", lantern: "255,232,174" },
+        crystal: { r1: "160,236,255", r2: "204,218,255", spark: "184,242,255", beam: "148,228,255", lantern: "178,240,255" }
+      }[santaStyle];
+
       let lanternWorld = null, rudolphWorld = null;
       if (santaActive) {
         santaProgress += 0.0021 * dt;
         if (santaProgress > 1.24) {
-          santaActive = false;
-          santaCooldown = 2.4;
+          santaActive = false; santaCooldown = 2.2;
         } else {
-          // Graceful soaring spline across mid-upper sky
           const u = santaProgress;
           const sx = (u * 1.26 - 0.13) * DW;
           const sy = (0.56 - 0.16 * Math.sin(Math.max(0, Math.min(1, u)) * Math.PI) + 0.015 * Math.sin(t * 2.2)) * DH;
@@ -1887,93 +2271,60 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
           const ny = (0.56 - 0.16 * Math.sin(Math.max(0, Math.min(1, nextU)) * Math.PI) + 0.015 * Math.sin((t + 0.05) * 2.2)) * DH;
           const pitch = Math.atan2(ny - sy, nx - sx) * 0.55;
 
-          const drawW = DW * 0.52;
-          const drawH = drawW * (240 / 640);
-
-          // World anchors for runner tail, lantern, Rudolph nose, and hoof spark emitter
+          const drawW = DW * 0.52, drawH = drawW * (240 / 640);
           const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
-          const toWorld = (rx, ry) => ({
-            x: sx + (rx * drawW * cosP - ry * drawH * sinP),
-            y: sy + (rx * drawW * sinP + ry * drawH * cosP)
-          });
+          const toWorld = (rx, ry) => ({ x: sx + (rx * drawW * cosP - ry * drawH * sinP), y: sy + (rx * drawW * sinP + ry * drawH * cosP) });
 
-          const runnerTail = toWorld(-0.42, 0.24);
-          const runnerTail2 = toWorld(-0.34, 0.28);
+          const runnerTail = toWorld(-0.42, 0.24), runnerTail2 = toWorld(-0.34, 0.28);
           lanternWorld = toWorld(-0.18, 0.04);
           rudolphWorld = toWorld(0.41, -0.10);
 
-          // Record continuous ribbon stations
-          santaTrail.push({ x: runnerTail.x, y: runnerTail.y, x2: runnerTail2.x, y2: runnerTail2.y, life: 1.0 });
-          if (santaTrail.length > 42) santaTrail.shift();
+          santaTrail.push({ x: runnerTail.x, y: runnerTail.y, x2: runnerTail2.x, y2: runnerTail2.y });
+          if (santaTrail.length > 44) santaTrail.shift();
 
-          // Emit golden ballistic hoof sparks beneath reindeer team
-          if (Math.random() < 0.72) {
+          if (Math.random() < 0.74) {
             const slotX = -0.02 + Math.random() * 0.40;
-            const slotY = 0.22 - slotX * 0.34;
-            const hp = toWorld(slotX, slotY);
-            hoofSparks.push({
-              x: hp.x,
-              y: hp.y,
-              vx: -1.4 - Math.random() * 1.8 - gustEnergy * 2.5,
-              vy: 0.35 + Math.random() * 0.9,
-              life: 1.0,
-              size: 1.4 + Math.random() * 2.2
-            });
+            const hp = toWorld(slotX, 0.22 - slotX * 0.34);
+            hoofSparks.push({ x: hp.x, y: hp.y, vx: -1.4 - Math.random() * 1.8 - gustEnergy * 2.5, vy: 0.35 + Math.random() * 0.9, life: 1.0, size: 1.4 + Math.random() * 2.2 });
           }
 
-          // Render continuous braided silk magic ribbon behind sleigh runners
           if (santaTrail.length > 2) {
-            dCtx.save();
-            dCtx.lineCap = "round";
+            dCtx.save(); dCtx.lineCap = "round";
             for (let i = 1; i < santaTrail.length; i++) {
-              const p0 = santaTrail[i - 1], p1 = santaTrail[i];
-              const f = i / santaTrail.length;
-              // Outer soft aurora-gold ribbon glow
-              dCtx.strokeStyle = `rgba(255, 228, 168, ${(f * f * 0.34).toFixed(3)})`;
+              const p0 = santaTrail[i - 1], p1 = santaTrail[i], f = i / santaTrail.length;
+              dCtx.strokeStyle = `rgba(${stylePalette.r1}, ${(f * f * 0.34).toFixed(3)})`;
               dCtx.lineWidth = Math.max(1.5, f * 12);
               dCtx.beginPath(); dCtx.moveTo(p0.x, p0.y); dCtx.lineTo(p1.x, p1.y); dCtx.stroke();
-              // Crisp luminous silk core
-              dCtx.strokeStyle = `rgba(255, 248, 224, ${(f * f * 0.75).toFixed(3)})`;
+              dCtx.strokeStyle = `rgba(255, 250, 236, ${(f * f * 0.78).toFixed(3)})`;
               dCtx.lineWidth = Math.max(0.8, f * 3.0);
               dCtx.beginPath(); dCtx.moveTo(p0.x, p0.y); dCtx.lineTo(p1.x, p1.y); dCtx.stroke();
-              // Secondary runner shimmer ribbon
-              dCtx.strokeStyle = `rgba(180, 224, 255, ${(f * f * 0.32).toFixed(3)})`;
+              dCtx.strokeStyle = `rgba(${stylePalette.r2}, ${(f * f * 0.34).toFixed(3)})`;
               dCtx.lineWidth = Math.max(0.8, f * 2.4);
               dCtx.beginPath(); dCtx.moveTo(p0.x2, p0.y2); dCtx.lineTo(p1.x2, p1.y2); dCtx.stroke();
             }
             dCtx.restore();
           }
 
-          // Rudolph volumetric headlight cone sweeping forward
+          // Rudolph volumetric headlight cone
           dCtx.save();
-          dCtx.translate(rudolphWorld.x, rudolphWorld.y);
-          dCtx.rotate(pitch - 0.04);
-          const coneLen = DW * 0.14;
+          dCtx.translate(rudolphWorld.x, rudolphWorld.y); dCtx.rotate(pitch - 0.04);
+          const coneLen = DW * 0.145;
           const coneGrad = dCtx.createLinearGradient(0, 0, coneLen, 0);
-          coneGrad.addColorStop(0, "rgba(255, 118, 102, 0.42)");
-          coneGrad.addColorStop(0.35, "rgba(255, 180, 146, 0.18)");
-          coneGrad.addColorStop(1, "rgba(255, 200, 170, 0)");
+          coneGrad.addColorStop(0, `rgba(${stylePalette.beam}, 0.44)`);
+          coneGrad.addColorStop(0.36, `rgba(${stylePalette.beam}, 0.18)`);
+          coneGrad.addColorStop(1, `rgba(${stylePalette.beam}, 0)`);
           dCtx.fillStyle = coneGrad;
-          dCtx.beginPath();
-          dCtx.moveTo(0, -3);
-          dCtx.lineTo(coneLen, -coneLen * 0.28);
-          dCtx.lineTo(coneLen, coneLen * 0.24);
-          dCtx.lineTo(0, 3);
-          dCtx.closePath();
-          dCtx.fill();
+          dCtx.beginPath(); dCtx.moveTo(0, -3); dCtx.lineTo(coneLen, -coneLen * 0.28); dCtx.lineTo(coneLen, coneLen * 0.24); dCtx.lineTo(0, 3); dCtx.closePath(); dCtx.fill();
           dCtx.restore();
 
-          // Warm flickering lantern glow & Rudolph nose flare
-          drawSoftGlow(dCtx, lanternWorld.x, lanternWorld.y, DW * 0.055, "rgba(255, 224, 148, 0.36)", "rgba(255, 198, 112, 0.10)");
-          drawSoftGlow(dCtx, rudolphWorld.x, rudolphWorld.y, DW * 0.036, "rgba(255, 96, 86, 0.50)", "rgba(255, 140, 118, 0.12)");
+          drawSoftGlow(dCtx, lanternWorld.x, lanternWorld.y, DW * 0.055, `rgba(${stylePalette.lantern}, 0.38)`, `rgba(${stylePalette.lantern}, 0.10)`);
+          drawSoftGlow(dCtx, rudolphWorld.x, rudolphWorld.y, DW * 0.036, `rgba(${stylePalette.beam}, 0.50)`, `rgba(${stylePalette.beam}, 0.12)`);
 
-          // Draw ACTUAL 8-frame galloping WinterGlow Santa & 6 Reindeer sprite!
-          if (santaSheet.complete && santaSheet.naturalWidth > 0) {
+          const activeSheet = santaSheets[santaStyle] || santaSheets.festive;
+          if (activeSheet.complete && activeSheet.naturalWidth > 0) {
             const frameIdx = Math.floor(t * 11.5) % 8;
-            dCtx.save();
-            dCtx.translate(sx, sy);
-            dCtx.rotate(pitch);
-            dCtx.drawImage(santaSheet, 0, frameIdx * 240, 640, 240, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
+            dCtx.save(); dCtx.translate(sx, sy); dCtx.rotate(pitch);
+            dCtx.drawImage(activeSheet, 0, frameIdx * 240, 640, 240, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
             dCtx.restore();
           }
         }
@@ -1982,72 +2333,95 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         if (santaCooldown <= 0) triggerSanta();
       }
 
-      // Update & draw velocity-streaked golden hoof sparks
       for (let i = hoofSparks.length - 1; i >= 0; i--) {
         const sp = hoofSparks[i];
-        sp.x += sp.vx * dt;
-        sp.y += sp.vy * dt;
-        sp.vy += 0.03 * dt;
-        sp.life -= 0.024 * dt;
+        sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.vy += 0.03 * dt; sp.life -= 0.024 * dt;
         if (sp.life <= 0) { hoofSparks.splice(i, 1); continue; }
         dCtx.save();
-        dCtx.strokeStyle = `rgba(255, 226, 138, ${(sp.life * 0.92).toFixed(2)})`;
-        dCtx.lineWidth = sp.size * sp.life;
-        dCtx.lineCap = "round";
-        dCtx.beginPath();
-        dCtx.moveTo(sp.x, sp.y);
-        dCtx.lineTo(sp.x - sp.vx * 3.2, sp.y - sp.vy * 3.2);
-        dCtx.stroke();
+        dCtx.strokeStyle = `rgba(${stylePalette.spark}, ${(sp.life * 0.92).toFixed(2)})`;
+        dCtx.lineWidth = sp.size * sp.life; dCtx.lineCap = "round";
+        dCtx.beginPath(); dCtx.moveTo(sp.x, sp.y); dCtx.lineTo(sp.x - sp.vx * 3.2, sp.y - sp.vy * 3.2); dCtx.stroke();
         dCtx.restore();
       }
 
-      // 7. Falling snow illuminated dynamically by BOTH Santa's lantern AND Rudolph's beam!
       drawDemoSnow(t, dt, lanternWorld, rudolphWorld);
+      drawBurstSparks(dt);
 
-      // 8. Frosted bottom snowdrift pillow & Touch ID pill
+      // Snowdrift pillow & Touch ID pill
       dCtx.beginPath();
-      dCtx.moveTo(0, DH);
-      dCtx.lineTo(0, DH - 24);
+      dCtx.moveTo(0, DH); dCtx.lineTo(0, DH - 24);
       dCtx.bezierCurveTo(DW * 0.25, DH - 34, DW * 0.42, DH - 14, DW * 0.58, DH - 22);
       dCtx.bezierCurveTo(DW * 0.78, DH - 30, DW * 0.90, DH - 34, DW, DH - 24);
-      dCtx.lineTo(DW, DH);
-      dCtx.closePath();
+      dCtx.lineTo(DW, DH); dCtx.closePath();
       const dg = dCtx.createLinearGradient(0, DH - 34, 0, DH);
-      dg.addColorStop(0, "rgba(235, 243, 255, 0.92)");
-      dg.addColorStop(1, "rgba(182, 202, 236, 0.88)");
-      dCtx.fillStyle = dg;
-      dCtx.fill();
+      dg.addColorStop(0, "rgba(235, 243, 255, 0.92)"); dg.addColorStop(1, "rgba(182, 202, 236, 0.88)");
+      dCtx.fillStyle = dg; dCtx.fill();
 
       const pw = Math.min(205, DW * 0.34), ph = 24;
       drawRoundRect(dCtx, (DW - pw) * 0.5, DH - 56, pw, ph, 12);
-      dCtx.fillStyle = "rgba(18, 25, 44, 0.46)";
-      dCtx.fill();
-      dCtx.strokeStyle = "rgba(255, 255, 255, 0.24)";
-      dCtx.lineWidth = 1;
-      dCtx.stroke();
+      dCtx.fillStyle = "rgba(18, 25, 44, 0.48)"; dCtx.fill();
+      dCtx.strokeStyle = "rgba(255, 255, 255, 0.24)"; dCtx.lineWidth = 1; dCtx.stroke();
       dCtx.fillStyle = "rgba(246, 250, 255, 0.88)";
       dCtx.font = "500 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
       dCtx.textAlign = "center";
       dCtx.fillText(I18N[currentLang].lockHint, DW * 0.5, DH - 40.5);
     }
 
+    function drawWidgetDecor(c, x, y, w, h, warmBow) {
+      // Luminous rounded halo
+      c.save();
+      c.shadowColor = warmBow ? "rgba(227, 203, 163, 0.52)" : "rgba(130, 196, 184, 0.54)";
+      c.shadowBlur = 16;
+      drawRoundRect(c, x, y, w, h, 18);
+      c.strokeStyle = warmBow ? "rgba(236, 212, 172, 0.58)" : "rgba(176, 232, 222, 0.58)";
+      c.lineWidth = 1.8; c.stroke();
+      c.restore();
+
+      // Snow cap + evergreen needles + satin bow
+      c.save();
+      c.fillStyle = "rgba(240, 247, 255, 0.88)";
+      c.beginPath();
+      c.moveTo(x + 14, y + 1);
+      c.quadraticCurveTo(x + w * 0.5, y - 6.5, x + w - 14, y + 1);
+      c.quadraticCurveTo(x + w * 0.5, y + 6.5, x + 14, y + 1);
+      c.fill();
+
+      c.strokeStyle = "rgba(76, 148, 134, 0.88)"; c.lineWidth = 1.6; c.lineCap = "round";
+      for (const side of [-1, 1]) {
+        const bx = x + w * 0.5 + side * (w * 0.27), by = y + 1;
+        for (let k = -3; k <= 3; k++) {
+          const a = (side > 0 ? 0.2 : Math.PI - 0.2) + k * 0.26;
+          c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + Math.cos(a) * 9, by + Math.sin(a) * 6); c.stroke();
+        }
+      }
+      const bowCol = warmBow ? "#e3cba3" : "#b8ccf4";
+      drawSoftGlow(c, x + w * 0.5, y + 2, 13, warmBow ? "rgba(227,203,163,0.48)" : "rgba(184,204,244,0.48)", "rgba(0,0,0,0)");
+      c.fillStyle = bowCol;
+      c.beginPath(); c.ellipse(x + w * 0.5 - 5.5, y + 2, 5.5, 3.2, -0.22, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(x + w * 0.5 + 5.5, y + 2, 5.5, 3.2, 0.22, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#fff8eb"; c.beginPath(); c.arc(x + w * 0.5, y + 2, 2.2, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
     function drawDesktopDemo(t, dt) {
-      // 1. Lush midnight-glacier macOS wallpaper
-      const wp = dCtx.createLinearGradient(0, 0, DW, DH);
-      wp.addColorStop(0, "#10182f");
-      wp.addColorStop(0.45, "#1a284c");
-      wp.addColorStop(1, "#121a32");
-      dCtx.fillStyle = wp;
-      dCtx.fillRect(0, 0, DW, DH);
-      drawSoftGlow(dCtx, DW * 0.22, DH * 0.30, DW * 0.36, "rgba(130, 158, 230, 0.28)", "rgba(130, 158, 230, 0.06)");
-      drawSoftGlow(dCtx, DW * 0.78, DH * 0.62, DW * 0.34, "rgba(227, 203, 163, 0.20)", "rgba(227, 203, 163, 0.04)");
-      drawSoftGlow(dCtx, DW * 0.56, DH * 0.24, DW * 0.28, "rgba(124, 198, 186, 0.16)", "rgba(124, 198, 186, 0.03)");
+      // 1. Real nocturnal Alpine winter wallpaper (aspect-fill)
+      if (alpineWallImg.complete && alpineWallImg.naturalWidth > 0) {
+        const sc = Math.max(DW / alpineWallImg.naturalWidth, DH / alpineWallImg.naturalHeight);
+        const iw = alpineWallImg.naturalWidth * sc, ih = alpineWallImg.naturalHeight * sc;
+        dCtx.drawImage(alpineWallImg, (DW - iw) * 0.5, (DH - ih) * 0.5, iw, ih);
+        dCtx.fillStyle = "rgba(10, 15, 30, 0.62)";
+        dCtx.fillRect(0, 0, DW, DH);
+      } else {
+        const wp = dCtx.createLinearGradient(0, 0, DW, DH);
+        wp.addColorStop(0, "#10182f"); wp.addColorStop(0.5, "#1a284c"); wp.addColorStop(1, "#121a32");
+        dCtx.fillStyle = wp; dCtx.fillRect(0, 0, DW, DH);
+      }
 
       // 2. macOS Menu Bar
       const barH = 24;
-      dCtx.fillStyle = "rgba(14, 19, 34, 0.62)";
+      dCtx.fillStyle = "rgba(12, 17, 32, 0.66)";
       dCtx.fillRect(0, 0, DW, barH);
-      dCtx.fillStyle = "rgba(244, 248, 255, 0.88)";
+      dCtx.fillStyle = "rgba(244, 248, 255, 0.90)";
       dCtx.font = "600 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
       dCtx.textAlign = "left";
       dCtx.fillText("   Finder   File   Edit   View", 14, 15.5);
@@ -2056,117 +2430,105 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       dCtx.textAlign = "right";
       dCtx.fillText(`❄   Wi-Fi   100%   ${clock}`, DW - 14, 15.5);
 
-      // 3. Desktop Widgets (Left column) with WinterGlow Evergreen + Halo + Bow Decor!
-      const wx = DW * 0.045, wy = barH + DH * 0.055;
-      const ww = Math.max(108, DW * 0.165), wh = ww * 0.94;
+      // 3. Left Column: TWO Decorated macOS Widgets (Weather + Calendar)
+      const wx = DW * 0.04, ww = Math.max(106, DW * 0.16), wh = ww * 0.92;
+      const wy1 = barH + DH * 0.055;
+      const wy2 = wy1 + wh + DH * 0.045;
 
-      if (showWidgets) {
-        // Subtle luminous halo around rounded widget
-        dCtx.save();
-        dCtx.shadowColor = "rgba(132, 204, 192, 0.52)";
-        dCtx.shadowBlur = 18;
-        drawRoundRect(dCtx, wx, wy, ww, wh, 20);
-        dCtx.strokeStyle = "rgba(176, 232, 222, 0.58)";
-        dCtx.lineWidth = 2;
-        dCtx.stroke();
-        dCtx.restore();
-      }
-      drawRoundRect(dCtx, wx, wy, ww, wh, 20);
-      dCtx.fillStyle = "rgba(24, 34, 58, 0.64)";
-      dCtx.fill();
-      dCtx.strokeStyle = "rgba(220, 232, 255, 0.22)";
-      dCtx.lineWidth = 1;
-      dCtx.stroke();
-
-      // Weather widget content
+      // Widget 1: Weather
+      drawRoundRect(dCtx, wx, wy1, ww, wh, 18);
+      dCtx.fillStyle = "rgba(20, 28, 50, 0.72)"; dCtx.fill();
+      dCtx.strokeStyle = "rgba(220, 232, 255, 0.22)"; dCtx.lineWidth = 1; dCtx.stroke();
+      if (showWidgets) drawWidgetDecor(dCtx, wx, wy1, ww, wh, false);
       dCtx.textAlign = "left";
-      dCtx.fillStyle = "rgba(235, 242, 255, 0.82)";
-      dCtx.font = "600 10px -apple-system, sans-serif";
-      dCtx.fillText(I18N[currentLang].widgetCity, wx + 14, wy + 24);
-      dCtx.fillStyle = "#fff";
-      dCtx.font = "300 32px -apple-system, sans-serif";
-      dCtx.fillText("-3°", wx + 12, wy + 58);
-      dCtx.fillStyle = "rgba(200, 218, 248, 0.78)";
-      dCtx.font = "500 10px -apple-system, sans-serif";
-      dCtx.fillText(`❄ ${I18N[currentLang].widgetWeather}`, wx + 14, wy + wh - 15);
+      dCtx.fillStyle = "rgba(235, 242, 255, 0.84)"; dCtx.font = "600 10px -apple-system, sans-serif";
+      dCtx.fillText(I18N[currentLang].widgetCity, wx + 13, wy1 + 23);
+      dCtx.fillStyle = "#fff"; dCtx.font = "300 30px -apple-system, sans-serif";
+      dCtx.fillText("-3°", wx + 11, wy1 + 56);
+      dCtx.fillStyle = "rgba(200, 218, 248, 0.80)"; dCtx.font = "500 9.5px -apple-system, sans-serif";
+      dCtx.fillText(`❄ ${I18N[currentLang].widgetWeather}`, wx + 13, wy1 + wh - 13);
 
-      if (showWidgets) {
-        // Frost snow cap + festive evergreen ribbon & bow on widget top edge
-        dCtx.save();
-        dCtx.fillStyle = "rgba(238, 246, 255, 0.88)";
-        dCtx.beginPath();
-        dCtx.moveTo(wx + 16, wy + 1);
-        dCtx.quadraticCurveTo(wx + ww * 0.5, wy - 7, wx + ww - 16, wy + 1);
-        dCtx.quadraticCurveTo(wx + ww * 0.5, wy + 7, wx + 16, wy + 1);
-        dCtx.fill();
-        // Delicate warm bow accent at top-center
-        drawSoftGlow(dCtx, wx + ww * 0.5, wy + 2, 14, "rgba(227, 203, 163, 0.52)", "rgba(227, 203, 163, 0.10)");
-        dCtx.fillStyle = "#e3cba3";
-        dCtx.beginPath(); dCtx.ellipse(wx + ww * 0.5 - 6, wy + 2, 6, 3.4, -0.25, 0, Math.PI * 2); dCtx.fill();
-        dCtx.beginPath(); dCtx.ellipse(wx + ww * 0.5 + 6, wy + 2, 6, 3.4, 0.25, 0, Math.PI * 2); dCtx.fill();
-        dCtx.fillStyle = "#fff4df";
-        dCtx.beginPath(); dCtx.arc(wx + ww * 0.5, wy + 2, 2.4, 0, Math.PI * 2); dCtx.fill();
-        dCtx.restore();
+      // Widget 2: Calendar
+      if (wy2 + wh < DH - 64) {
+        drawRoundRect(dCtx, wx, wy2, ww, wh, 18);
+        dCtx.fillStyle = "rgba(20, 28, 50, 0.72)"; dCtx.fill();
+        dCtx.strokeStyle = "rgba(220, 232, 255, 0.22)"; dCtx.lineWidth = 1; dCtx.stroke();
+        if (showWidgets) drawWidgetDecor(dCtx, wx, wy2, ww, wh, true);
+        dCtx.fillStyle = "#e6cfa8"; dCtx.font = "700 9px -apple-system, sans-serif";
+        dCtx.fillText(I18N[currentLang].widgetMonth, wx + 13, wy2 + 23);
+        dCtx.fillStyle = "#fff"; dCtx.font = "600 32px -apple-system, sans-serif";
+        dCtx.fillText(String(now.getDate()), wx + 12, wy2 + 58);
+        dCtx.fillStyle = "rgba(200, 218, 248, 0.78)"; dCtx.font = "500 9.5px -apple-system, sans-serif";
+        dCtx.fillText(I18N[currentLang].widgetEvent, wx + 13, wy2 + wh - 13);
       }
 
-      // 4. Rounded macOS Application Window with EXACT Rounded-Corner Garlands + Warm Glow!
-      const winX = DW * 0.27, winY = barH + DH * 0.095;
-      const winW = DW * 0.65, winH = DH * 0.64;
-      const winR = 18;
+      // 4. Frosted macOS WinterGlow Studio Window with Exact Rounded-Corner Garlands + Warm Glow
+      const winX = DW * 0.25, winY = barH + DH * 0.085;
+      const winW = DW * 0.69, winH = DH * 0.65, winR = 18;
 
       if (showGarlands) {
-        // Warm edge glow hugging the exact rounded rectangle!
         dCtx.save();
-        dCtx.shadowColor = "rgba(232, 198, 142, 0.44)";
-        dCtx.shadowBlur = 24;
+        dCtx.shadowColor = "rgba(232, 198, 142, 0.48)"; dCtx.shadowBlur = 24;
         drawRoundRect(dCtx, winX, winY, winW, winH, winR);
-        dCtx.strokeStyle = "rgba(242, 214, 164, 0.44)";
-        dCtx.lineWidth = 2.2;
-        dCtx.stroke();
+        dCtx.strokeStyle = "rgba(242, 214, 164, 0.48)"; dCtx.lineWidth = 2.2; dCtx.stroke();
         dCtx.restore();
       }
 
-      // Frosted app window body
       drawRoundRect(dCtx, winX, winY, winW, winH, winR);
-      dCtx.fillStyle = "rgba(18, 24, 42, 0.84)";
-      dCtx.fill();
-      dCtx.strokeStyle = "rgba(226, 236, 255, 0.20)";
-      dCtx.lineWidth = 1;
-      dCtx.stroke();
+      dCtx.fillStyle = "rgba(16, 22, 38, 0.86)"; dCtx.fill();
+      dCtx.strokeStyle = "rgba(226, 236, 255, 0.20)"; dCtx.lineWidth = 1; dCtx.stroke();
 
-      // Window titlebar & macOS traffic lights
-      const dots = ["#ff5f57", "#febc2e", "#28c840"];
-      dots.forEach((col, i) => {
-        dCtx.fillStyle = col;
-        dCtx.beginPath();
-        dCtx.arc(winX + 18 + i * 16, winY + 18, 4.6, 0, Math.PI * 2);
-        dCtx.fill();
-      });
-      dCtx.fillStyle = "rgba(210, 222, 248, 0.62)";
-      dCtx.font = "600 11px -apple-system, sans-serif";
-      dCtx.textAlign = "center";
-      dCtx.fillText("WinterGlow — Studio.swift", winX + winW * 0.5, winY + 21);
+      // Sidebar divider inside window
+      const sbW = winW * 0.26;
+      dCtx.save();
+      drawRoundRect(dCtx, winX, winY, winW, winH, winR); dCtx.clip();
+      dCtx.fillStyle = "rgba(26, 35, 58, 0.56)"; dCtx.fillRect(winX, winY, sbW, winH);
+      dCtx.strokeStyle = "rgba(255,255,255,0.08)";
+      dCtx.beginPath(); dCtx.moveTo(winX + sbW, winY); dCtx.lineTo(winX + sbW, winY + winH); dCtx.stroke();
 
-      // Clean minimalist code lines inside window
-      const lines = [
-        [0.14, 0.36, "rgba(136,157,212,0.55)"],
-        [0.18, 0.54, "rgba(227,203,163,0.45)"],
-        [0.18, 0.42, "rgba(130,196,184,0.46)"],
-        [0.14, 0.28, "rgba(210,222,248,0.30)"],
-        [0.18, 0.62, "rgba(210,222,248,0.28)"],
-        [0.18, 0.48, "rgba(136,157,212,0.40)"],
-        [0.14, 0.32, "rgba(227,203,163,0.36)"]
-      ];
-      lines.forEach(([lx, lw, col], i) => {
-        drawRoundRect(dCtx, winX + winW * lx * 0.45, winY + 48 + i * 24, winW * lw, 8, 4);
-        dCtx.fillStyle = col;
-        dCtx.fill();
+      // Traffic lights
+      ["#ff5f57", "#febc2e", "#28c840"].forEach((col, i) => {
+        dCtx.fillStyle = col; dCtx.beginPath(); dCtx.arc(winX + 16 + i * 14, winY + 16, 4.2, 0, Math.PI * 2); dCtx.fill();
       });
 
-      // Rounded-Corner Snow Cap + Twinkling Fairy Garland along top of the app window!
+      // Sidebar rows
+      for (let i = 0; i < 5; i++) {
+        const ry = winY + 42 + i * 26;
+        if (i === 1) {
+          drawRoundRect(dCtx, winX + 10, ry - 6, sbW - 20, 20, 6);
+          dCtx.fillStyle = "rgba(136, 157, 212, 0.32)"; dCtx.fill();
+        }
+        drawRoundRect(dCtx, winX + 18, ry, sbW * (i === 1 ? 0.58 : 0.48), 7, 3.5);
+        dCtx.fillStyle = i === 1 ? "rgba(246,250,255,0.92)" : "rgba(200,214,244,0.36)"; dCtx.fill();
+      }
+
+      // Main pane: title + 3 frosted toggle cards
+      const mx = winX + sbW + 18, mw = winW - sbW - 36;
+      dCtx.textAlign = "left"; dCtx.fillStyle = "rgba(248, 250, 255, 0.94)";
+      dCtx.font = "600 13px -apple-system, sans-serif";
+      dCtx.fillText("WinterGlow Studio", mx, winY + 32);
+
+      for (let r = 0; r < 3; r++) {
+        const cy = winY + 50 + r * 54;
+        if (cy + 44 > winY + winH - 12) break;
+        drawRoundRect(dCtx, mx, cy, mw, 44, 11);
+        dCtx.fillStyle = "rgba(32, 43, 72, 0.58)"; dCtx.fill();
+        dCtx.strokeStyle = "rgba(218, 230, 255, 0.14)"; dCtx.lineWidth = 1; dCtx.stroke();
+        drawRoundRect(dCtx, mx + 12, cy + 12, mw * (0.42 + r * 0.08), 7, 3.5);
+        dCtx.fillStyle = "rgba(236, 242, 255, 0.78)"; dCtx.fill();
+        drawRoundRect(dCtx, mx + 12, cy + 25, mw * 0.58, 5, 2.5);
+        dCtx.fillStyle = "rgba(196, 210, 240, 0.34)"; dCtx.fill();
+        // Animated toggle pill ON
+        const tx = mx + mw - 38, ty = cy + 14;
+        drawRoundRect(dCtx, tx, ty, 28, 16, 8);
+        dCtx.fillStyle = r === 1 ? "rgba(130, 196, 184, 0.85)" : "rgba(136, 157, 212, 0.88)"; dCtx.fill();
+        dCtx.fillStyle = "#fff"; dCtx.beginPath(); dCtx.arc(tx + 20, ty + 8, 6, 0, Math.PI * 2); dCtx.fill();
+      }
+      dCtx.restore();
+
       if (showGarlands) {
         dCtx.save();
-        dCtx.fillStyle = "rgba(240, 247, 255, 0.85)";
+        dCtx.fillStyle = "rgba(240, 247, 255, 0.86)";
         dCtx.beginPath();
         dCtx.moveTo(winX + winR, winY + 0.5);
         dCtx.quadraticCurveTo(winX + winW * 0.30, winY - 6.5, winX + winW * 0.52, winY - 2);
@@ -2174,41 +2536,70 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         dCtx.quadraticCurveTo(winX + winW * 0.5, winY + 5, winX + winR, winY + 0.5);
         dCtx.fill();
         dCtx.restore();
-
         drawFairyGarlandCurve(dCtx, winX + 10, winY + 4, winX + winW * 0.26, winY + 26, winX + winW * 0.50, winY + 4, 7, t);
         drawFairyGarlandCurve(dCtx, winX + winW * 0.50, winY + 4, winX + winW * 0.74, winY + 26, winX + winW - 10, winY + 4, 7, t + 0.9);
       }
 
-      // 5. Frosted macOS Dock at bottom with real WinterGlow app icon
-      const dockW = Math.min(300, DW * 0.44), dockH = 40;
+      // 5. Frosted macOS Dock + Animated Winter Dock Mouse Companion!
+      const dockW = Math.min(310, DW * 0.45), dockH = 42;
       const dockX = (DW - dockW) * 0.5, dockY = DH - dockH - 12;
       drawRoundRect(dCtx, dockX, dockY, dockW, dockH, 14);
-      dCtx.fillStyle = "rgba(22, 30, 52, 0.58)";
-      dCtx.fill();
-      dCtx.strokeStyle = "rgba(226, 236, 255, 0.22)";
-      dCtx.lineWidth = 1;
-      dCtx.stroke();
+      dCtx.fillStyle = "rgba(18, 26, 46, 0.66)"; dCtx.fill();
+      dCtx.strokeStyle = "rgba(226, 236, 255, 0.24)"; dCtx.lineWidth = 1; dCtx.stroke();
 
-      const iconCount = 6;
-      const iconSz = 26;
-      const gap = (dockW - 28 - iconCount * iconSz) / (iconCount - 1);
+      const iconCount = 6, iconSz = 26, gap = (dockW - 28 - iconCount * iconSz) / (iconCount - 1);
       const dockColors = ["#4d7be8", "#6d84c4", "#82c4b8", "#e3cba3", "#9b8bc8"];
       for (let i = 0; i < iconCount; i++) {
-        const ix = dockX + 14 + i * (iconSz + gap);
-        const iy = dockY + (dockH - iconSz) * 0.5;
+        const ix = dockX + 14 + i * (iconSz + gap), iy = dockY + (dockH - iconSz) * 0.5;
         if (i === 2 && appIconImg.complete && appIconImg.naturalWidth > 0) {
           dCtx.drawImage(appIconImg, ix - 1, iy - 1, iconSz + 2, iconSz + 2);
+          dCtx.fillStyle = "rgba(255,255,255,0.92)"; dCtx.beginPath(); dCtx.arc(ix + iconSz * 0.5, dockY + dockH - 3.5, 1.8, 0, Math.PI * 2); dCtx.fill();
         } else {
           drawRoundRect(dCtx, ix, iy, iconSz, iconSz, 7);
-          dCtx.fillStyle = dockColors[i % dockColors.length];
-          dCtx.globalAlpha = 0.72;
-          dCtx.fill();
-          dCtx.globalAlpha = 1;
+          dCtx.fillStyle = dockColors[i % dockColors.length]; dCtx.globalAlpha = 0.78; dCtx.fill(); dCtx.globalAlpha = 1;
         }
       }
 
-      // 6. 60 FPS Snow falling over desktop
+      // Animated Santa Squeak Dock Mouse scurrying playfully along top edge of Dock!
+      if (mousePause > 0) { mousePause -= dt / 60; }
+      else {
+        mouseXNorm += 0.0018 * mouseDir * dt;
+        if (mouseXNorm > 0.86) { mouseXNorm = 0.86; mouseDir = -1; mousePause = 1.2; }
+        if (mouseXNorm < 0.14) { mouseXNorm = 0.14; mouseDir = 1; mousePause = 1.0; }
+      }
+      const mxPos = dockX + 18 + mouseXNorm * (dockW - 36);
+      const myPos = dockY - 1.5 - (mousePause > 0 ? 0 : Math.abs(Math.sin(t * 14)) * 2.5);
+      dCtx.save();
+      dCtx.translate(mxPos, myPos); dCtx.scale(mouseDir, 1);
+      // Tail
+      dCtx.strokeStyle = "rgba(232, 198, 204, 0.85)"; dCtx.lineWidth = 1.5;
+      dCtx.beginPath(); dCtx.moveTo(-7, -2); dCtx.quadraticCurveTo(-14, -7 + Math.sin(t * 8) * 2, -16, -2); dCtx.stroke();
+      // Cozy grey-white mouse body
+      dCtx.fillStyle = "#e8eef8"; dCtx.beginPath(); dCtx.ellipse(0, -4, 8, 5.2, 0, 0, Math.PI * 2); dCtx.fill();
+      // Ear
+      dCtx.fillStyle = "#d8e0ef"; dCtx.beginPath(); dCtx.arc(3, -9, 3.2, 0, Math.PI * 2); dCtx.fill();
+      dCtx.fillStyle = "#f2bac4"; dCtx.beginPath(); dCtx.arc(3, -9, 1.7, 0, Math.PI * 2); dCtx.fill();
+      // Tiny festive Santa hat!
+      dCtx.fillStyle = "#d9535f";
+      dCtx.beginPath(); dCtx.moveTo(-3, -8); dCtx.lineTo(3, -9); dCtx.lineTo(-4, -15); dCtx.closePath(); dCtx.fill();
+      dCtx.fillStyle = "#fff"; dCtx.beginPath(); dCtx.arc(-4.5, -15, 1.8, 0, Math.PI * 2); dCtx.fill();
+      // Eye & nose
+      dCtx.fillStyle = "#182032"; dCtx.beginPath(); dCtx.arc(5, -5.2, 1.1, 0, Math.PI * 2); dCtx.fill();
+      dCtx.fillStyle = "#ef98a8"; dCtx.beginPath(); dCtx.arc(8, -3.8, 1.1, 0, Math.PI * 2); dCtx.fill();
+      dCtx.restore();
+
+      // Soft bottom-corner snowdrifts
+      const drawCornerDrift = (isLeft) => {
+        dCtx.beginPath();
+        if (isLeft) { dCtx.moveTo(0, DH); dCtx.lineTo(0, DH - 22); dCtx.quadraticCurveTo(DW * 0.11, DH - 20, DW * 0.22, DH); }
+        else { dCtx.moveTo(DW, DH); dCtx.lineTo(DW, DH - 24); dCtx.quadraticCurveTo(DW * 0.89, DH - 22, DW * 0.78, DH); }
+        dCtx.closePath();
+        dCtx.fillStyle = "rgba(232, 242, 255, 0.72)"; dCtx.fill();
+      };
+      drawCornerDrift(true); drawCornerDrift(false);
+
       drawDemoSnow(t, dt, null, null);
+      drawBurstSparks(dt);
     }
 
     function drawDemoSnow(t, dt, lanternPos, rudolphPos) {
@@ -2217,50 +2608,34 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
 
       for (const f of demoFlakes) {
         f.ph += f.fr * dt;
-        f.y += (0.0014 + 0.0018 * f.d) * dt * (1 + gustEnergy * 0.65);
-        f.x += (wind * f.d + Math.sin(f.ph) * 0.00055 * f.d) * dt;
-        if (f.y > 1.03) { f.y = -0.02; f.x = Math.random(); }
+        f.vx *= Math.pow(0.92, dt); f.vy *= Math.pow(0.92, dt);
+        f.y += ((0.0014 + 0.0018 * f.d) * (1 + gustEnergy * 0.65) + f.vy) * dt;
+        f.x += (wind * f.d + Math.sin(f.ph) * 0.00055 * f.d + f.vx) * dt;
+        if (f.y > 1.03) { f.y = -0.02; f.x = Math.random(); f.vx = 0; f.vy = 0; }
+        if (f.y < -0.06) f.y = 1.01;
         if (f.x > 1.04) f.x = -0.03;
         if (f.x < -0.04) f.x = 1.03;
 
-        const px = f.x * DW, py = f.y * DH;
-        const r = (1.1 + f.d * 2.1);
+        const px = f.x * DW, py = f.y * DH, r = 1.1 + f.d * 2.1;
         let col = [242, 248, 255];
-        if (lanternPos && Math.hypot(px - lanternPos.x, py - lanternPos.y) < DW * 0.12) {
-          col = [255, 228, 166];
-        } else if (rudolphPos && Math.hypot(px - rudolphPos.x, py - rudolphPos.y) < DW * 0.11) {
-          col = [255, 188, 174];
-        }
+        if (lanternPos && Math.hypot(px - lanternPos.x, py - lanternPos.y) < DW * 0.12) col = [255, 228, 166];
+        else if (rudolphPos && Math.hypot(px - rudolphPos.x, py - rudolphPos.y) < DW * 0.11) col = santaStyle === "crystal" ? [174, 238, 255] : [255, 188, 174];
         const a = Math.min(0.92, 0.28 + 0.55 * f.d);
         dCtx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${a.toFixed(2)})`;
-        dCtx.beginPath();
-        dCtx.arc(px, py, r, 0, Math.PI * 2);
-        dCtx.fill();
+        dCtx.beginPath(); dCtx.arc(px, py, r, 0, Math.PI * 2); dCtx.fill();
       }
     }
 
     // ============================================================
-    // 5. UNIFIED 60 FPS ANIMATION LOOP
+    // 6. UNIFIED 60 FPS ANIMATION LOOP
     // ============================================================
-    window.addEventListener("resize", () => {
-      resizeBg();
-      syncBgParticles();
-      resizeDemo();
-    });
+    window.addEventListener("resize", () => { resizeBg(); syncBgParticles(); resizeDemo(); renderDemoOnce(); });
 
-    resizeBg();
-    resizeDemo();
-    applyLang(currentLang);
-    syncBgParticles();
-    syncStageControls();
-    // Draw immediate initial frame so MacBook demo never flashes blank on frame 0
+    resizeBg(); resizeDemo(); applyLang(currentLang); syncBgParticles(); syncStageControls();
     santaProgress = 0.44;
     renderDemoOnce();
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setSnowMode(4);
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setSnowMode(4);
 
     let lastNow = performance.now();
     function loop(now) {
@@ -2268,7 +2643,6 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       lastNow = now;
       const t = now * 0.001;
 
-      // Full-page seasonal canvas
       bgCtx.clearRect(0, 0, BW, BH);
       const mode = BG_MODES[snowModeIdx];
       if (mode.count > 0) {
@@ -2277,8 +2651,7 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
 
         for (let i = 0; i < bgParticles.length; i++) {
           const p = bgParticles[i];
-          p.phase += p.freq * dt;
-          p.rot += p.rotV * dt;
+          p.phase += p.freq * dt; p.rot += p.rotV * dt;
 
           if (mode.kind === "firefly") {
             p.x += Math.sin(p.phase * 1.1) * 0.55 * dt;
@@ -2289,10 +2662,7 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
             gr.addColorStop(0, `rgba(255, 242, 198, ${(p.alpha * pulse).toFixed(3)})`);
             gr.addColorStop(0.4, `rgba(227, 203, 163, ${(p.alpha * pulse * 0.35).toFixed(3)})`);
             gr.addColorStop(1, "rgba(227, 203, 163, 0)");
-            bgCtx.fillStyle = gr;
-            bgCtx.beginPath();
-            bgCtx.arc(p.x, p.y, p.r * 4.5, 0, Math.PI * 2);
-            bgCtx.fill();
+            bgCtx.fillStyle = gr; bgCtx.beginPath(); bgCtx.arc(p.x, p.y, p.r * 4.5, 0, Math.PI * 2); bgCtx.fill();
             continue;
           }
 
@@ -2303,13 +2673,9 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
           if (p.x < -45) p.x = BW + 35;
 
           if (mode.kind === "sakura") {
-            bgCtx.save();
-            bgCtx.translate(p.x, p.y);
-            bgCtx.rotate(p.rot);
+            bgCtx.save(); bgCtx.translate(p.x, p.y); bgCtx.rotate(p.rot);
             bgCtx.fillStyle = `rgba(244, 198, 214, ${(p.alpha * 0.88).toFixed(3)})`;
-            bgCtx.beginPath();
-            bgCtx.ellipse(0, 0, p.r * 2.2, p.r * 1.15, 0, 0, Math.PI * 2);
-            bgCtx.fill();
+            bgCtx.beginPath(); bgCtx.ellipse(0, 0, p.r * 2.2, p.r * 1.15, 0, 0, Math.PI * 2); bgCtx.fill();
             bgCtx.restore();
           } else {
             const gr = bgCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.1);
@@ -2322,20 +2688,13 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
               gr.addColorStop(0.5, `rgba(182, 204, 255, ${(p.alpha * 0.28).toFixed(3)})`);
               gr.addColorStop(1, "rgba(182, 204, 255, 0)");
             }
-            bgCtx.fillStyle = gr;
-            bgCtx.beginPath();
-            bgCtx.arc(p.x, p.y, p.r * 2.1, 0, Math.PI * 2);
-            bgCtx.fill();
+            bgCtx.fillStyle = gr; bgCtx.beginPath(); bgCtx.arc(p.x, p.y, p.r * 2.1, 0, Math.PI * 2); bgCtx.fill();
           }
         }
       }
 
-      // Interactive MacBook Demo Canvas
-      if (activeScene === "lockscreen") {
-        drawLockScreenDemo(t, dt);
-      } else if (activeScene === "desktop") {
-        drawDesktopDemo(t, dt);
-      }
+      if (activeScene === "lockscreen") drawLockScreenDemo(t, dt);
+      else if (activeScene === "desktop") drawDesktopDemo(t, dt);
 
       requestAnimationFrame(loop);
     }

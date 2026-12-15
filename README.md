@@ -33,13 +33,17 @@
 
 <table>
   <tr>
-    <td align="center" width="50%">
+    <td align="center" width="33.3%">
       <img src="assets/santa-lockscreen.png" alt="WinterGlow 60 FPS Lock Screen with Flying Santa and 6 Reindeer" /><br />
-      <sub><strong>Экран блокировки 60 FPS · Санта и 6 оленей</strong> / <em>60 FPS Lock Screen · Flying Santa &amp; 6 Reindeer</em></sub>
+      <sub><strong>Экран блокировки · Санта и 6 оленей</strong><br /><em>60 FPS Lock Screen · Flying Santa</em></sub>
     </td>
-    <td align="center" width="50%">
+    <td align="center" width="33.3%">
+      <img src="assets/desktop-showcase.png" alt="WinterGlow Desktop with Rounded-Window Garlands and Widget Decor" /><br />
+      <sub><strong>Гирлянды на окнах, виджеты и студия</strong><br /><em>Window Garlands, Widgets &amp; Studio</em></sub>
+    </td>
+    <td align="center" width="33.3%">
       <img src="assets/installer-preview.png" alt="WinterGlow Liquid Glass DMG Installer" /><br />
-      <sub><strong>Фирменный Liquid Glass установщик</strong> / <em>Custom Liquid Glass DMG Installer</em></sub>
+      <sub><strong>Liquid Glass установщик (.dmg)</strong><br /><em>Custom Liquid Glass DMG Installer</em></sub>
     </td>
   </tr>
 </table>
