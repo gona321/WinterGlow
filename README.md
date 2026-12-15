@@ -8,6 +8,7 @@
 **Cinematic 60 FPS Metal Winter Atmosphere for macOS**
 
 <p>
+  <a href="https://gona321.github.io/WinterGlow/"><strong>🌐 Официальный сайт / Website</strong></a> &nbsp;·&nbsp;
   <a href="#-русский">🇷🇺 Русский</a> &nbsp;·&nbsp; <a href="#-english">🇬🇧 English</a>
 </p>
 
@@ -54,9 +55,16 @@
 
 ### 📦 Установка
 
+**Способ 1 — Установщик `.dmg` (рекомендуется):**
 1. Скачайте [**WinterGlow-1.0.dmg**](https://github.com/gona321/WinterGlow/releases/latest/download/WinterGlow-1.0.dmg) из раздела [Releases](https://github.com/gona321/WinterGlow/releases/latest).
 2. Откройте `.dmg` и нажмите **Install** *(установит приложение в «Программы», снимет карантин и сразу запустит его)* либо просто перетащите **WinterGlow** в папку **Applications**.
 3. Запустите **WinterGlow** из папки «Программы».
+
+**Способ 2 — Через Homebrew (одной командой):**
+```bash
+brew tap gona321/winterglow https://github.com/gona321/WinterGlow
+brew install --cask --no-quarantine gona321/winterglow/winterglow
+```
 
 > **Первый запуск (Gatekeeper):** сборка имеет локальную подпись (без нотаризации Apple Developer). Если macOS предупредит о непроверенном разработчике, откройте **Системные настройки → Конфиденциальность и безопасность → Всё равно открыть** или выполните одну команду в Терминале:
 >
@@ -92,9 +100,16 @@ WinterGlow работает **полностью локально** на ваш�
 
 ### 📦 Installation
 
+**Option 1 — DMG Installer (Recommended):**
 1. Download [**WinterGlow-1.0.dmg**](https://github.com/gona321/WinterGlow/releases/latest/download/WinterGlow-1.0.dmg) from [Releases](https://github.com/gona321/WinterGlow/releases/latest).
 2. Open the `.dmg` and double-click **Install** *(copies to Applications, clears quarantine, and launches automatically)*, or drag **WinterGlow** into **Applications**.
 3. Launch **WinterGlow** from your Applications folder.
+
+**Option 2 — Homebrew Cask:**
+```bash
+brew tap gona321/winterglow https://github.com/gona321/WinterGlow
+brew install --cask --no-quarantine gona321/winterglow/winterglow
+```
 
 > **First Launch (Gatekeeper):** This release is ad-hoc signed (not notarized with an Apple Developer ID). If macOS warns about an unidentified developer, go to **System Settings → Privacy & Security → Open Anyway**, or run this single command in Terminal:
 >
