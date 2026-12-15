@@ -177,8 +177,8 @@
       gap: 14px;
       padding: 9px 12px 9px 15px;
       border-radius: var(--radius-pill);
-      background: rgba(16, 22, 40, 0.64);
-      border: 1px solid rgba(226, 236, 255, 0.18);
+      background: rgba(12, 17, 32, 0.78);
+      border: 1px solid rgba(226, 236, 255, 0.20);
       backdrop-filter: blur(28px) saturate(175%);
       -webkit-backdrop-filter: blur(28px) saturate(175%);
       box-shadow: 0 14px 44px rgba(3, 6, 16, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
@@ -1703,12 +1703,22 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       document.getElementById("ctrl-gust").style.display     = isDmg  ? "none" : "inline-flex";
     }
 
+    function renderDemoOnce() {
+      const t = performance.now() * 0.001;
+      if (activeScene === "lockscreen") drawLockScreenDemo(t, 1);
+      else if (activeScene === "desktop") drawDesktopDemo(t, 1);
+    }
+
+    santaSheet.onload = renderDemoOnce;
+    appIconImg.onload = renderDemoOnce;
+
     document.querySelectorAll(".stage-tab").forEach(tab => {
       tab.addEventListener("click", () => {
         activeScene = tab.getAttribute("data-scene");
         document.querySelectorAll(".stage-tab").forEach(t => t.classList.toggle("active", t === tab));
         if (activeScene === "lockscreen" && !santaActive) triggerSanta();
         syncStageControls();
+        renderDemoOnce();
       });
     });
 
@@ -1720,17 +1730,20 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
       hoofSparks = [];
     }
 
-    document.getElementById("ctrl-santa").addEventListener("click", triggerSanta);
+    document.getElementById("ctrl-santa").addEventListener("click", () => { triggerSanta(); renderDemoOnce(); });
     document.getElementById("ctrl-garlands").addEventListener("click", e => {
       showGarlands = !showGarlands;
       e.currentTarget.classList.toggle("active", showGarlands);
+      renderDemoOnce();
     });
     document.getElementById("ctrl-widgets").addEventListener("click", e => {
       showWidgets = !showWidgets;
       e.currentTarget.classList.toggle("active", showWidgets);
+      renderDemoOnce();
     });
     document.getElementById("ctrl-gust").addEventListener("click", () => {
       gustEnergy = 1.0;
+      renderDemoOnce();
     });
 
     function drawRoundRect(c, x, y, w, h, r) {
@@ -2235,6 +2248,9 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
     applyLang(currentLang);
     syncBgParticles();
     syncStageControls();
+    // Draw immediate initial frame so MacBook demo never flashes blank on frame 0
+    santaProgress = 0.44;
+    renderDemoOnce();
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
