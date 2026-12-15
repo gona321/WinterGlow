@@ -159,13 +159,13 @@
 
     .page { position: relative; z-index: 2; }
 
-    /* Sticky Liquid Glass Navbar */
+    /* Sticky Liquid Glass Navbar with soft Apple progressive top fade */
     .nav-wrap {
       position: sticky;
-      top: 14px;
+      top: 0;
       z-index: 50;
-      padding: 0 20px;
-      margin-top: 14px;
+      padding: 14px 20px 10px;
+      background: linear-gradient(180deg, rgba(9, 13, 23, 0.92) 0%, rgba(9, 13, 23, 0.62) 62%, rgba(9, 13, 23, 0) 100%);
     }
 
     .nav {
@@ -177,11 +177,11 @@
       gap: 14px;
       padding: 9px 12px 9px 15px;
       border-radius: var(--radius-pill);
-      background: rgba(12, 17, 32, 0.78);
-      border: 1px solid rgba(226, 236, 255, 0.20);
-      backdrop-filter: blur(28px) saturate(175%);
-      -webkit-backdrop-filter: blur(28px) saturate(175%);
-      box-shadow: 0 14px 44px rgba(3, 6, 16, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      background: rgba(12, 17, 32, 0.86);
+      border: 1px solid rgba(226, 236, 255, 0.22);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      box-shadow: 0 14px 44px rgba(3, 6, 16, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .brand {
@@ -996,13 +996,18 @@
 
     @media (max-width: 760px) {
       .nav-links { display: none; }
-      .hero { padding-top: 38px; }
-      .nav { padding: 8px 10px 8px 12px; }
+      .nav-wrap { padding: 10px 14px 8px; }
+      .hero { padding-top: 30px; }
+      .nav { padding: 8px 10px 8px 12px; gap: 8px; }
       .pill-btn.snow-ctrl span.label { display: none; }
       .macbook-shell { padding: 8px 8px 10px; border-radius: 20px; }
       .macbook-screen { border-radius: 12px; }
       .macbook-notch { height: 15px; }
       .stage-tab { padding: 7px 12px; font-size: 12.5px; }
+    }
+
+    @media (max-width: 520px) {
+      .nav-actions .pill-btn.accent { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1353,7 +1358,7 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         m3: "Compact Liquid Glass DMG",
         m4: "Trackers or Telemetry",
         featKicker: "Crafted in Swift & Metal",
-        featTitle: "Every detail feels alive at 60 FPS",
+        featTitle: "Every detail feels alive at 60&nbsp;FPS",
         featSub: "Built directly on Apple Metal compute & render pipelines for silky motion, zero lag across Spaces, and refined macOS craftsmanship.",
         f4Title: "60 FPS Lock Screen & Flying Santa",
         f4Body: "Real-time Metal snowfall, starry constellations, and top garlands on your native Touch ID lock screen — automatically matching your macOS sleep timer. Watch Santa's royal sleigh and 6 Arctic reindeer gallop across the sky with continuous dual-runner silk magic ribbons, velocity-streaked golden hoof sparks, and Rudolph's volumetric beam illuminating falling snow.",
@@ -1428,7 +1433,7 @@ brew install --cask --no-quarantine gona321/winterglow/winterglow</code>
         m3: "Компактный Liquid Glass DMG",
         m4: "Трекеров и телеметрии",
         featKicker: "Создано на Swift и Metal",
-        featTitle: "Каждая деталь оживает в 60 FPS",
+        featTitle: "Каждая деталь оживает в&nbsp;60&nbsp;FPS",
         featSub: "Прямые compute и render-пайплайны Apple Metal дают идеальную плавность, мгновенный отклик без лагов и выверенный дизайн macOS.",
         f4Title: "Экран блокировки 60 FPS и полёт Санты",
         f4Body: "Живой снег на Metal, звёздное небо и гирлянды прямо на нативном экране блокировки Touch ID — автоматически подстраивается под системный таймер сна macOS. Королевские сани и 6 арктических оленей летят с двойной шёлковой магической лентой, искрами от копыт и объёмным лучом Рудольфа, подсвечивающим падающий снег.",
