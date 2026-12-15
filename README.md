@@ -23,11 +23,26 @@
   <a href="https://github.com/gona321/WinterGlow/releases/latest/download/WinterGlow-1.0.dmg">
     <strong>⬇ Скачать WinterGlow-1.0.dmg / Download WinterGlow-1.0.dmg (10.8 MB)</strong>
   </a>
+  &nbsp;·&nbsp;
+  <a href="https://gona321.github.io/WinterGlow/#demo">
+    <strong>✨ Живое 60 FPS демо / Interactive Live Demo</strong>
+  </a>
 </p>
 
 <br />
 
-<img src="assets/installer-preview.png" alt="WinterGlow Liquid Glass DMG Installer" width="720" />
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/santa-lockscreen.png" alt="WinterGlow 60 FPS Lock Screen with Flying Santa and 6 Reindeer" /><br />
+      <sub><strong>Экран блокировки 60 FPS · Санта и 6 оленей</strong> / <em>60 FPS Lock Screen · Flying Santa &amp; 6 Reindeer</em></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/installer-preview.png" alt="WinterGlow Liquid Glass DMG Installer" /><br />
+      <sub><strong>Фирменный Liquid Glass установщик</strong> / <em>Custom Liquid Glass DMG Installer</em></sub>
+    </td>
+  </tr>
+</table>
 
 </div>
 
