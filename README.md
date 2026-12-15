@@ -20,9 +20,13 @@
 
 <p>
   <a href="https://github.com/gona321/WinterGlow/releases/latest/download/WinterGlow-1.0.dmg">
-    <strong>⬇ Скачать WinterGlow-1.0.dmg / Download WinterGlow-1.0.dmg (7.1 MB)</strong>
+    <strong>⬇ Скачать WinterGlow-1.0.dmg / Download WinterGlow-1.0.dmg (10.8 MB)</strong>
   </a>
 </p>
+
+<br />
+
+<img src="assets/installer-preview.png" alt="WinterGlow Liquid Glass DMG Installer" width="720" />
 
 </div>
 
@@ -51,7 +55,7 @@
 ### 📦 Установка
 
 1. Скачайте [**WinterGlow-1.0.dmg**](https://github.com/gona321/WinterGlow/releases/latest/download/WinterGlow-1.0.dmg) из раздела [Releases](https://github.com/gona321/WinterGlow/releases/latest).
-2. Откройте `.dmg` и перетащите **WinterGlow** в папку **Программы (Applications)**.
+2. Откройте `.dmg` и нажмите **Install** *(установит приложение в «Программы», снимет карантин и сразу запустит его)* либо просто перетащите **WinterGlow** в папку **Applications**.
 3. Запустите **WinterGlow** из папки «Программы».
 
 > **Первый запуск (Gatekeeper):** сборка имеет локальную подпись (без нотаризации Apple Developer). Если macOS предупредит о непроверенном разработчике, откройте **Системные настройки → Конфиденциальность и безопасность → Всё равно открыть** или выполните одну команду в Терминале:
@@ -89,7 +93,7 @@ WinterGlow работает **полностью локально** на ваш�
 ### 📦 Installation
 
 1. Download [**WinterGlow-1.0.dmg**](https://github.com/gona321/WinterGlow/releases/latest/download/WinterGlow-1.0.dmg) from [Releases](https://github.com/gona321/WinterGlow/releases/latest).
-2. Open the `.dmg` and drag **WinterGlow** into **Applications**.
+2. Open the `.dmg` and double-click **Install** *(copies to Applications, clears quarantine, and launches automatically)*, or drag **WinterGlow** into **Applications**.
 3. Launch **WinterGlow** from your Applications folder.
 
 > **First Launch (Gatekeeper):** This release is ad-hoc signed (not notarized with an Apple Developer ID). If macOS warns about an unidentified developer, go to **System Settings → Privacy & Security → Open Anyway**, or run this single command in Terminal:
@@ -107,5 +111,5 @@ WinterGlow runs **100% locally** on your Mac with zero telemetry. Optional macOS
 ### 🔐 Checksum (SHA-256)
 
 ```text
-c2c8e42a9b080238440f11629f3630f94cdbf3752ab25073ef871e9d2c231197  WinterGlow-1.0.dmg
+8baf0f2176e8dc171400619f1b8d3e843d6a41fe1f8fe3ca97d0a99bac672128  WinterGlow-1.0.dmg
 ```
