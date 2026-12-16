@@ -1,6 +1,6 @@
 cask "winterglow" do
   version "1.0.0"
-  sha256 "1dd3c04e0188cb1c09dce8dec79987f0d3abcd7decc86e207325eff469c99460"
+  sha256 "2717dc46ed71e974cd1a1ceedf5a0b9a2a0b6ef5496e81f2cbf150f039adc31b"
 
   url "https://github.com/gona321/WinterGlow/releases/download/v#{version}/WinterGlow-1.0.dmg"
   name "WinterGlow"

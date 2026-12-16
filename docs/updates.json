@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "publishedAt": "2026-12-16T17:32:00Z",
+  "dmgURL": "https://github.com/gona321/WinterGlow/releases/download/v1.0.0/WinterGlow-1.0.dmg",
+  "dmgFilename": "WinterGlow-1.0.dmg",
+  "dmgSize": 11545988,
+  "sha256": "2717dc46ed71e974cd1a1ceedf5a0b9a2a0b6ef5496e81f2cbf150f039adc31b",
+  "releasePageURL": "https://github.com/gona321/WinterGlow/releases/tag/v1.0.0",
+  "notesRu": "• Движок Metal 60 FPS: плавный снег, 6 типов осадков, физика ветра, сугробы и дуновение в микрофон.\n• Гирлянды и свет окон по скруглённым углам macOS + декор виджетов с выбором в предпросмотре.\n• Экран блокировки 60 FPS с Сантой, 6 оленями, искрами от копыт и синхронизацией сна macOS.\n• Встроенные автообновления в 1 клик с проверкой SHA-256 и подписи.",
+  "notesEn": "• 60 FPS Metal GPU engine with 6 precipitation styles, wind turbulence, drifts, and mic blow-snow.\n• Rounded-window garlands & glow plus selectable desktop widget decorations.\n• 60 FPS Lock Screen snowfall with Santa sleigh, 6 reindeer, hoof sparks, and macOS sleep sync.\n• Built-in 1-click auto-updater with SHA-256 and bundle signature verification."
+}
