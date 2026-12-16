@@ -145,5 +145,5 @@ WinterGlow runs **100% locally** on your Mac with zero telemetry. Optional macOS
 ### 🔐 Checksum (SHA-256)
 
 ```text
-ea7bdf287858c416ddeb75c32a02a81f4492c100e8cbf2a949d5ba0b8d690a7f  WinterGlow-1.0.dmg
+1dd3c04e0188cb1c09dce8dec79987f0d3abcd7decc86e207325eff469c99460  WinterGlow-1.0.dmg
 ```
